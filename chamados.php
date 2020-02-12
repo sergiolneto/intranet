@@ -92,7 +92,7 @@
 		<option value="Problemas Software">Problemas Software</option>
 	</select>
 	<br>
-	<textarea id='outros' name="descham" style="display:none" placeholder="Descreva o problema aqui..."></textarea>
+	<textarea id='outros' name="descham" style="display:block" placeholder="Descreva o problema aqui..."></textarea>
   <br><br>
   <input type="submit" name="Enviar" value="Enviar">
 </form>
