@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <?php
 	session_start();
-if(empty($_SESSION['tlog'])){
-	$logEr = "";
-}else{
-	$logEr = "Login inexitente";
+$logEr = "";
+if(isset($_SESSION['tlog'])){
+	$logEr = $_SESSION['tlog'];
 }
 ?>
 <html>

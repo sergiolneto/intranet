@@ -1,5 +1,8 @@
 <?php
 	session_start();
+function data($data){
+    return date("d/m/Y", strtotime($data));
+}
 ?>
 <html>
 <head>
@@ -31,6 +34,10 @@ function clicked() {
 </script>
 <div id="header">
 <?php
+	require("db.php");
+	$result = dbgeral("SELECT * FROM `ferias_rh`,`login_intra` WHERE `ferias_rh`.`id_colab` LIKE `login_intra`.`id` AND NOT `ferias_rh`.`status` = 'Reprovado'  AND `login_intra`.`id` = " . $_SESSION['id_login']);
+	$linha = $result->num_rows;
+	//echo $linha;
 	if(isset($_GET['rh']) && $_GET['rh'] != ""){
         switch($_GET['rh']){
             case 'fer': 
@@ -88,7 +95,7 @@ function clicked() {
 </div>
 	<center	>
 		<p><?php
-		
+		if(isset($_GET['rh'])){
 		switch($_GET['rh']){
             case 'fer': 
                 echo("<h2>Informe periodo desejado</h2>");	
@@ -101,7 +108,7 @@ function clicked() {
                 break;
 			case 'cont':
 				echo("<h2>Informe a necessidade da contratação</h2>
-				</br><h6><i>*Sera necessário aprovação</i></h6>");
+				</br><h5 style=\"color:red\"><i>*Será necessário aprovação</i></h5>");
 				break;
 			case 'emp':
 				echo("<h2>Informe periodo e cargo desejados</h2>");
@@ -140,19 +147,92 @@ function clicked() {
 				echo("<h2>Solicitação para Diretoria</h2>");
 				break;
 			
-        }?></p>
-		<form action="email.php?mail=<?php echo $_GET['rh']; ?>" method="post">
-			<?php
-				if($_GET['rh'] == 'fer'){
-					echo "<input type='radio' name='ferias' value='com 13'> Com 13&ordm;<br>
-  					<input type='radio' name='ferias' value='sem 13'> Sem 13&ordm;<br>";
+        }
+		}
+			//print_r($result);
+			//if(empty($result->num_rows)){echo "Oi";}
+			if(isset($_GET['rh']) and $_GET['rh'] == 'fer'){
+				
+				while($row = $result->fetch_assoc()) {
+					if($row['status'] == "Histórico"){
+							continue;
+					}
+					//if(empty($row['status'])){echo"vazia";}else{echo"tem algo";}
+					//print_r($row);
+					//echo $_SESSION['nome'] . " = " . $row['realName'];
+					//if($_SESSION['nome'] == $row['realName']){ echo("ok");}
+					if($row['status'] == "Aprovado" or $row['status'] == "Pendente"){
+								$idfer = $row['id_fer'];
+        						$nomecolab = $row["realName"];
+								$inifer = data($row["data_inc"]);
+								$dateT = date("d/m/Y", strtotime("+13 month"));
+								//echo $inifer . " " . $dateT;
+								if($inifer > $dateT){
+									//echo "teste";
+									$res = dbgeral("UPDATE `ferias_rh` SET `status` = 'Histórico' WHERE `id_fer` =" . $idfer);
+									//header("Location: rh.php?rh=fer");	
+								}
+								$fimfer = data($row["data_fim"]);
+								if($row['solc_13'] == 0){$solc13 = "Não";}else{$solc13 = "Sim";}
+								$status = $row["status"];
+								echo("	<center><table>
+									<tr>
+									<th>ID</th>
+									<th>Colaborador</th>
+									<th>Solicitação de 13º</th>
+									<th>Data Inicial</th>
+									<th>Data Final</th>
+									<th>Status</th>
+								</tr>
+								<tr>
+									<td>" . $idfer . "</td>
+    								<td>" . $nomecolab . "</td>
+									<td>" . $solc13 ."</td>
+									<td>" . $inifer . "</td>
+    								<td>" . $fimfer . "</td>	
+									<td>" . $status . "</td>
+								</tr>" 
+								);
+					}
 				}
-			?>
+					if($linha == 0){
+		?>
+		</p>
+		<form action="rh_db.php?mail=<?php echo $_GET['rh']; ?>" method="post">
+		<?php
+				
+					echo "<input type='radio' name='ferias' value='com 13'> Com 13&ordm;</br>
+  					<input type='radio' name='ferias' value='sem 13'> Sem 13&ordm;</br>
+					Selecione data do inicio das férias  
+					<input id='dataini' name='dataini' min= '" . date("Y-m-d") . "' type='date' required='required'></br>
+					Selecione data para o fim das férias
+					<input  type='date' id='datafim' name='datafim' min='" . date("Y-m-d") . "' required='required'></br>";
+			//print_r($result);
+		?>
+		</p>
+		<form action="email.php?mail=<?php echo $_GET['rh']; ?>" method="post">
 			<textarea name="msg"></textarea></br></br>
 			<input type="submit" onclick="return clicked();" value="Enviar">
 		</form>
-	</center>
 	
+	</center>
+<?php
+						}
+				
+						
+			}else{
+?>
+		</p>
+		<form action="rh_db.php?mail=<?php echo $_GET['rh']; ?>" method="post">
+		<textarea name="msg"></textarea></br></br>
+			<input type="submit" onclick="return clicked();" value="Enviar">
+		</form>
+	</center>
+<?php
+					
+			}
+
+?>
 <footer class="pe">
 	<a href="home.php">Voltar</a>
 </footer>

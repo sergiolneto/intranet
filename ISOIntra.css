@@ -2,6 +2,9 @@ body {
 	background-image:url("img/ISO.png");
 	background-size: cover;
 	background-repeat: no-repeat;
+	display: flex;
+  	flex-direction: column;
+  	height: 100vh;
 }
 body, 
 .menu,
@@ -124,13 +127,13 @@ footer {
   .sidenav a {font-size: 18px;}
 }
 #conteudo-centro{
-	widows: 250px;
+	widows: 100px;
 	float: center;
 	
 }
 #conteudo-left{
   /*Novamente definimos a largura da div*/
-  width:260px;
+  width:300px;
   /* altura da div 
   height:300px;*/
   /* O atributo Float é utilizado para fazermos o nosso bloco(div) 
@@ -138,7 +141,6 @@ footer {
   quando escolhemos left, dizemos que esse bloco irá se posicionar na 
   parte esquerda da página */
   float:left;
-  /* Cor de fundo da div */
   }
 #conteudo-right{
   /*Novamente definimos a largura da div*/
@@ -202,11 +204,11 @@ select {
   outline: 0;
   box-shadow: none;
   border: 0 !important;
-  background: #2c3e50;
+  background: #034F8B;
   background-image: none;
 }
 /* Remove IE arrow */
-select::-ms-expand {
+select:-ms-expand {
   display: none;
 }
 /* Custom Select */
@@ -216,7 +218,7 @@ select::-ms-expand {
   width: 20em;
   height: 3em;
   line-height: 3;
-  background: #2c3e50;
+  background: #034F8B;
   overflow: hidden;
   border-radius: .25em;
 }
@@ -227,13 +229,13 @@ select {
   cursor: pointer;
 }
 /* Arrow */
-.select::after {
+.select:after {
   content: '\25BC';
   position: absolute;
   top: 0;
   right: 0;
   padding: 0 1em;
-  background: #34495e;
+  background: #034F8B;
   cursor: pointer;
   pointer-events: none;
   -webkit-transition: .25s all ease;
@@ -242,5 +244,5 @@ select {
 }
 /* Transition */
 .select:hover::after {
-  color: #f39c12;
+  color: #FDB918;
 }

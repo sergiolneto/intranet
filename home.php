@@ -17,8 +17,8 @@ date_default_timezone_set("America/Sao_Paulo");
 	<meta name="msapplication-TileColor" content="#ffffff">
 	<meta name="theme-color" content="#ffffff">
 </head>
-
 <body>
+
 <div class="menu-container">
  <ul class="menu clearfix">
 	<li><a href="#">Home</a></li>
@@ -69,10 +69,23 @@ date_default_timezone_set("America/Sao_Paulo");
 			<li><a href="chamados.php">abertura de chamado</a>
 			<li><a href="Mostrar.php">status de chamado</a>
 			<li><a href="#">Avisos</a>
+	<?php 
+			if(isset($_SESSION['perm']) and $_SESSION['perm'] == 4){?>
+				<li><a href="cadastro.php">Cadastro</a></li>
+	<?php   } ?>
 		</ul>
 	</li>
+	 <?php if(isset($_SESSION['perm']) and $_SESSION['perm'] == 1){ ?>
+	 <li><a href="diretoria.php">diretoria</a></li>
+	 <?php }else{?>	 
 	 <li><a href="rh.php?rh=dir">diretoria</a></li>
+	 <?php } 
+	 if(isset($_SESSION['perm']) and $_SESSION['perm'] == 3){
+		echo("<li><a href='Mostrarrh.php'>Talentos Humanos</a></li>");
+	 }else{
+	 ?>
 	 <li><a href="#">Talentos humanos</a>
+	<?php } ?>
 		<ul class="sub-menu">
             <li><a href="rh.php?rh=fer" >Solicitação de férias</a></li>
 			<li><a href="rh.php?rh=banc">Solicitação de uso de banco de horas</a></li>
@@ -83,11 +96,9 @@ date_default_timezone_set("America/Sao_Paulo");
 	</li>
 </div>
 
-<div id="conteudo-left">
-	<iframe src="calendar.html" height="180" width="250"></iframe>
-</div>
 <div id="conteudo-centro">
-	<h1><?php if(date("H") < "12"){
+  <h1>
+    <?php if(date("H") < "12"){
 					echo("Bom Dia</h1>");
 				}else if(date("H") >= "12" and date("H") < "18"){
 					echo("Boa Tarde</h1>");
@@ -95,11 +106,13 @@ date_default_timezone_set("America/Sao_Paulo");
 					echo("Boa Noite</h1>");
 				}
 				echo(" " . $_SESSION['nome'] . " ");
-		?>	
-		
+		?>
+  </h1>
 </div>
+<div id="conteudo-left">
+<iframe src="calendar.html" height="180" width="250"></iframe></div>
 <footer class="pe">
-	<a href="index.php">Voltar</a>
+	<a href="logout.php">logout</a>
 </footer>
 </body>
 </html>

@@ -1,10 +1,10 @@
-<?php
+	<?php
 session_start();
 	//print_r($_GET);
 
 date_default_timezone_set("America/Sao_Paulo");
 
-//echo($descr . "</br>" . $assunto);
+
 
 $servername = "localhost";
 $username = "root";
@@ -25,7 +25,7 @@ if(isset($_GET['id'])xor isset($_GET['tec'])){
 }
 if(isset($_GET['id']) and isset($_GET['tec'])){
 	$sql = "UPDATE `chamados_ti` SET `tecnico` = '".$_SESSION['nome'].
-	"', `status` = 'Concluido', `data_enc` = '" . date('d/m/Y H:i') . "' WHERE `chamados_ti`.`id_cham` = " . $_GET['id'];
+	"', `status` = 'Concluido', `data_enc` = '" . date('d/m/Y H:i') . "', `resolucao` = " . $_GET['reso'] . " WHERE `chamados_ti`.`id_cham` = " . $_GET['id'];
 	$msg = 'Chamdo encerrado';
 	//echo $sql;
 }

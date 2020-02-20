@@ -21,11 +21,18 @@ $result = $conn->query($sql);
 if ($result->num_rows > 0) {
     // output data of each row
     while($row = $result->fetch_assoc()) {
+		$_SESSION['id_login'] = $row['id'];
         $_SESSION['nome'] = $row["realName"];
 		$_SESSION['perm'] = $row['id_perm'];
-		header("Location: home.php");
-		exit();
-    }
+		if($row['ativo'] == 1){
+			header("Location: home.php");
+			exit();
+		}else{
+			$_SESSION['tlog'] = "Login inativo";
+    		header("Location: index.php");
+			exit();
+		}
+	}
 } else {
 	$_SESSION['tlog'] = "Login incorreto";
     header("Location: index.php");

@@ -1,6 +1,13 @@
 <?php   
 session_start();
- 
+function data($data){
+    return date("d/m/Y", strtotime($data));
+}
+//print_r($_POST);
+//$d = strtotime($_POST['data']);
+ if(isset($_POST['msg'])){
+	 $_SESSION['msg'] = $_POST['msg'];
+ }
 //echo($_GET['mail']);
 if(isset($_GET['mail']) && $_GET['mail'] != ""){
         switch($_GET['mail']){
@@ -25,7 +32,7 @@ if(isset($_GET['mail']) && $_GET['mail'] != ""){
 				$nomemail = "Financeiro";	
                 break;
 			case 'ti':
-				$assunto = "Solicitação ServiceDesk";	
+				$assunto = "Chamdo aberto Intranet";	
 				$email = "ti@isoradiologia.com.br";
 				$nomemail = "Servicedesk";	
                 break;
@@ -79,15 +86,15 @@ if(isset($_GET['mail']) && $_GET['mail'] != ""){
 				$email = "diretoria@isoradiologia.com.br";
 				$nomemail = "Solicitação para Diretoria";	
                 break;
-				
         }
     }
+
 $msg ="
 <html>
 <head>
 <title>" . $nomemail . "</title>
 </head>
-<body> " . $_POST['msg'] . "  </br> 
+<body> " . $_SESSION['msg'] . "  </br></br>
 <table>
 <tr>
 <th>Atenciosamente</th>
@@ -101,7 +108,7 @@ $msg ="
 </html>";
 // Inclui o arquivo class.phpmailer.php localizado na mesma pasta do arquivo php 
 include "PHPMailer-master/PHPMailerAutoload.php"; 
- 
+echo $msg;
 // Inicia a classe PHPMailer 
 $mail = new PHPMailer(); 
  
@@ -121,7 +128,7 @@ $mail->SMTPAuth = true;
 // Usuário do servidor SMTP (endereço de email) 
 // obs: Use a mesma senha da sua conta de email 
 $mail->Username = 'intranetiso4@gmail.com'; 
-$mail->Password = 'IRUq@ET%HtwX'; 
+//$mail->Password = 'IRUq@ET%HtwX'; 
  
 // Configurações de compatibilidade para autenticação em TLS 
 $mail->SMTPOptions = array( 'ssl' => array( 'verify_peer' => false, 'verify_peer_name' => false, 'allow_self_signed' => true ) ); 

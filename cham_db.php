@@ -1,11 +1,12 @@
 <?php
 session_start();
 //print_r($_POST);
-if(isset($_POST['outros']) or $_POST['descham'] == ""){
+if($_POST['descham'] == ""){
 	echo "<script type='text/javascript'>alert('Descreva o problemas.');";
 	echo "javascript:window.location='chamados.php';</script>";
 		exit();
 }
+//print_r($_POST);
 
 date_default_timezone_set("America/Sao_Paulo");
 
@@ -35,6 +36,9 @@ foreach($_POST as $x => $x_val){
 		case "rx":
 			$assunto = $x_val;
 			break;
+		default:
+			$assunto = $_POST['descham'];
+			break;
 	}
 }
 $servername = "localhost";
@@ -54,9 +58,10 @@ $result = $conn->query($sql);
 $_SESSION['msg'] = $_POST['topicos'] . "<br>" . $assunto . "<br>" . $_POST['descham'] .
 	"</br>";
 //echo $_SESSION['msg'];
+//echo $sql;
 if ($result > 0) {
 	echo "<script type='text/javascript'>alert('Chamado aberto com sucesso');";
-	echo "javascript:window.location='email.php';</script>";
+	echo "javascript:window.location='email.php?mail=ti';</script>";
 	//header("Location: home.php");
 		exit();
 }else{

@@ -131,8 +131,7 @@ chamados.onchange = function(){
 	/// document.getElementById( value_elem_id[valor] ).style.display='block';
     /// ; outra forma de dar display block
 }
-	</script>
-
+</script>
 <footer class="pe">
 	<a href="home.php">Voltar</a>
 </footer>
