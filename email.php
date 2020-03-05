@@ -9,6 +9,8 @@ function data($data){
 	 $_SESSION['msg'] = $_POST['msg'];
  }
 //echo($_GET['mail']);
+$emailC = "";
+$nomemailC =  "";
 if(isset($_GET['mail']) && $_GET['mail'] != ""){
         switch($_GET['mail']){
             case 'fer': 
@@ -81,10 +83,12 @@ if(isset($_GET['mail']) && $_GET['mail'] != ""){
 				$email = "tomografia3d@isoradiologia.com.br";
 				$nomemail = "Status de Itero";	
                 break;
-			case 'tomo':
+			case 'dir':
 				$assunto = "Solicitação para Diretoria";	
 				$email = "diretoria@isoradiologia.com.br";
 				$nomemail = "Solicitação para Diretoria";	
+				$emailC = "administracao@isoradiologia.com.br";
+				$nomemailC =  "Solicitação para Diretoria";
                 break;
         }
     }
@@ -128,7 +132,7 @@ $mail->SMTPAuth = true;
 // Usuário do servidor SMTP (endereço de email) 
 // obs: Use a mesma senha da sua conta de email 
 $mail->Username = 'intranetiso4@gmail.com'; 
-//$mail->Password = 'IRUq@ET%HtwX'; 
+$mail->Password = 'IRUq@ET%HtwX'; 
  
 // Configurações de compatibilidade para autenticação em TLS 
 $mail->SMTPOptions = array( 'ssl' => array( 'verify_peer' => false, 'verify_peer_name' => false, 'allow_self_signed' => true ) ); 
@@ -150,7 +154,7 @@ $mail->AddAddress($email, $nomemail);
 // $mail->AddAddress('fernando@email.com'); 
  
 // Opcionais: CC e BCC
-// $mail->AddCC('joana@provedor.com', 'Joana'); 
+ $mail->AddCC($emailC, $nomemailC); 
 // $mail->AddBCC('roberto@gmail.com', 'Roberto'); 
  
 // Definir se o e-mail é em formato HTML ou texto plano 
@@ -168,10 +172,10 @@ $mail->Body = $msg;
  
 // Opcional: Anexos 
 // $mail->AddAttachment("/home/usuario/public_html/documento.pdf", "documento.pdf"); 
- 
+ //print_r($mail);
 // Envia o e-mail 
 $enviado = $mail->Send(); 
- 
+ //var_dump($enviado);
 // Exibe uma mensagem de resultado 
 if ($enviado) 
 { 

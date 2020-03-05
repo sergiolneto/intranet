@@ -32,7 +32,7 @@ if(isset($_SESSION['tlog'])){
 				Senha:
 				<input type="password" name="passw">
 				<br></br>
-				<input type="submit" value="Entrar">
+				<input type="submit" value="Entrar" class="button">
 			</form> 
 		</div>
 	</center>

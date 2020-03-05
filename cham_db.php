@@ -1,9 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">	
+<link href="sweetalert2.min.css" rel="stylesheet"/>
+<script src="jquery.min.js"></script>
+<script src="sweetalert2.min.js"></script>
 <?php
 session_start();
 //print_r($_POST);
+	echo ".";
 if($_POST['descham'] == ""){
-	echo "<script type='text/javascript'>alert('Descreva o problemas.');";
-	echo "javascript:window.location='chamados.php';</script>";
+	echo "<script>
+	function problema(){
+    				swal({
+					title: 'Chamado', 
+					text: 'Descreva o problema', 
+					type: 'warning'}).then((result) => {
+						if(result.value){
+							location.replace('chamados.php');
+						}
+					})
+	};
+	
+	problema();
+	</script>";
 		exit();
 }
 //print_r($_POST);
@@ -36,11 +56,12 @@ foreach($_POST as $x => $x_val){
 		case "rx":
 			$assunto = $x_val;
 			break;
-		default:
-			$assunto = $_POST['descham'];
-			break;
 	}
 }
+if(empty($assunto)){
+	$assunto = $_POST['descham'];
+}
+//echo "</br>" . $assunto . "</br>";
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -60,14 +81,36 @@ $_SESSION['msg'] = $_POST['topicos'] . "<br>" . $assunto . "<br>" . $_POST['desc
 //echo $_SESSION['msg'];
 //echo $sql;
 if ($result > 0) {
-	echo "<script type='text/javascript'>alert('Chamado aberto com sucesso');";
-	echo "javascript:window.location='email.php?mail=ti';</script>";
-	//header("Location: home.php");
+	echo "<script>
+	function problema(){
+    				swal({
+					title: 'Chamado', 
+					text: 'Aberto com sucesso', 
+					type: 'success'}).then((result) => {
+						if(result.value){
+							location.replace('Mostrar.php');
+						}
+					})
+	};
+	
+	problema();
+	</script>";
 		exit();
 }else{
-	echo "<script type='text/javascript'>alert('Chamado não enviado');";
-	echo "javascript:window.location='home.php';</script>";
-	//header("Location: home.php");
+	echo "<script>
+	function problema(){
+    				swal({
+					title: 'Chamado', 
+					text: 'Não foi aberto', 
+					type: 'error'}).then((result) => {
+						if(result.value){
+							location.replace('chamados.php');
+						}
+					})
+	};
+	
+	problema();
+	</script>";
 		exit();
 }
 

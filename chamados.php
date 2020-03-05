@@ -14,9 +14,44 @@
 	<link rel="mask-icon" href="img/safari-pinned-tab.svg" color="#5bbad5">
 	<meta name="msapplication-TileColor" content="#ffffff">
 	<meta name="theme-color" content="#ffffff">
-</head>
-
+	<link href="sweetalert2.min.css" rel="stylesheet"/>
+	<script src="jquery.min.js"></script>
+	<script src="sweetalert2.min.js"></script>
+	</head>
 <body>
+<script type="text/javascript">
+function voltar(){
+	window.location='home.php';
+}
+</script>
+<?php
+session_start();
+
+$registro = $_SESSION['registro'];
+$limite = $_SESSION['limite'];
+if($registro){
+ $segundos = time()- $registro;
+}
+if($segundos>$limite){
+echo "<script>
+	function problema(){
+    				swal({
+					title: 'Tempo de Uso', 
+					text: 'Excedido o tempo de invatividade', 
+					type: 'warning'}).then((result) => {
+						if(result.value){
+							location.replace('logout.php');
+						}
+					})
+	}
+	problema();
+	</script>";
+
+}
+else{
+ $_SESSION['registro'] = time();
+}
+?>
 <div id="header"><center><h2>Abertura de chamados</h2></center></div>
 </br>
 <center>
@@ -40,6 +75,7 @@
     	<option value="Travando">Travando</option>
     	<option value="Lentidao">Lentidão</option>
 		<option value="Não armazena fichas">Não armazenas fichas</option>
+		<option value="Outros">Outros</option>
 	</select>
 	<select id='e_print' name="ep" style='display:none' class="select">>
 		<option value="" selected disabled hidden>Selecione</option>
@@ -48,6 +84,7 @@
     	<option value="Lentidao">Lentidão</option>
     	<option value="Não salva no banco">Não salva no banco</option>
 		<option value="Trocar Impressora">Trocar Impressora</option>
+		<option value="Outros">Outros</option>
 	</select>
 
 	<select id='e_ceph' name="ec" style='display:none' class="select">>
@@ -55,6 +92,7 @@
     	<option value="Licenca">Licença</option>
     	<option value="Travando">Travando</option>
     	<option value="Lentidao">Lentidão</option>
+		<option value="Outros">Outros</option>
 	</select>
 
 	<select id='monitor' name="monitor" style='display:none' class="select">>
@@ -62,6 +100,7 @@
     	<option value="Piscando">Piscando</option>
     	<option value="Não Funciona">Não Funciona</option>
     	<option value="Mudando Cor">Mudando Cor</option>
+		<option value="Outros">Outros</option>
 	</select>
 
 	<select id='mouse' name="mouse" style='display:none' class="select">>
@@ -69,6 +108,7 @@
     	<option value="Quebrado">Quebrado</option>
     	<option value="Cabo Curto">Cabo Curto</option>
     	<option value="Mal Contato">Mal Contato</option>
+		<option value="Outros">Outros</option>
 	</select>
 
 	<select id='teclado' name="teclado" style='display:none' class="select">>
@@ -76,6 +116,7 @@
     	<option value="Quebrado">Quebrado</option>
     	<option value="Cabo Curto">Cabo Curto</option>
     	<option value="Mal Contato">Mal Contato</option>
+		<option value="Outros">Outros</option>
 	</select>
 
 	<select id='impressora' name="impressora" style='display:none' class="select">>
@@ -83,6 +124,7 @@
     	<option value="Não Imprime">Não Imprime</option>
     	<option value="Tavando">Travando</option>
     	<option value="Folha em branco">Folha em branco</option>
+		<option value="Outros">Outros</option>
 	</select>
 
 	<select id='rx' name="rx" style='display:none' class="select">>
@@ -90,11 +132,13 @@
     	<option value="Digitando paciente">Digitando paciente</option>
     	<option value="Tavando">Travando</option>
 		<option value="Problemas Software">Problemas Software</option>
+		<option value="Outros">Outros</option>
 	</select>
 	<br>
 	<textarea id='outros' name="descham" style="display:block" placeholder="Descreva o problema aqui..."></textarea>
   <br><br>
-  <input type="submit" name="Enviar" value="Enviar">
+  <input type="submit" name="Enviar" value="Enviar" class="button">
+  <input type="button" onClick="voltar()" value="Voltar" class="button">
 </form>
 
 </center>

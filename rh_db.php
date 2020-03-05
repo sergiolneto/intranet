@@ -1,3 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Talentos Humanos</title>
+<link href="ISOIntra.css" rel="stylesheet" type="text/css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+	<link rel="manifest" href="img/site.webmanifest">
+	<link rel="mask-icon" href="img/safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="theme-color" content="#ffffff">
+<style>
 <?php
 session_start();
 $servername = "localhost";
@@ -50,13 +66,39 @@ if(isset($_GET['id']) and isset($_GET['status'])){
 //echo "</br>" . $sql;
 $result = $conn->query($sql);
 if ($result > 0) {
-	echo "<script type='text/javascript'>alert('" . $msg . "');";
-	echo "javascript:window.location='home.php';</script>";
+	echo ".<script>
+	function problema(){
+    				swal({
+					title: 'Talentos Humanos', 
+					text: '" . $msg . "', 
+					type: 'success'}).then((result) => {
+						if(result.value){
+							location.replace('home.php');
+						}
+					})
+	}
+	problema();
+	</script>";
+	//echo "<script type='text/javascript'>alert('" . $msg . "');";
+	//echo "javascript:window.location='home.php';</script>";
 	//header("Location: home.php");
 		exit();
 }else{
-	echo "<script type='text/javascript'>alert('Solicitação não enviada');";
-	echo "javascript:window.location='home.php';</script>";
+	echo ".<script>
+	function problema(){
+    				swal({
+					title: 'Talentos Humanos', 
+					text: '" . $msg . "', 
+					type: 'error'}).then((result) => {
+						if(result.value){
+							location.replace('home.php');
+						}
+					})
+	}
+	problema();
+	</script>";
+	//echo "<script type='text/javascript'>alert('Solicitação não enviada');";
+	//echo "javascript:window.location='home.php';</script>";
 	//header("Location: home.php");
 		exit();
 }

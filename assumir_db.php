@@ -1,9 +1,7 @@
 	<?php
 session_start();
-	//print_r($_GET);
 
 date_default_timezone_set("America/Sao_Paulo");
-
 
 
 $servername = "localhost";
@@ -17,7 +15,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-if(isset($_GET['id'])xor isset($_GET['tec'])){
+if(isset($_GET['id']) xor isset($_GET['tec'])){
 	$sql = "UPDATE `chamados_ti` SET `tecnico` = '".$_SESSION['nome'].
 	"', `status` = 'Andamento', `data_assumir` = '" . date('d/m/Y H:i') . "'  WHERE `chamados_ti`.`id_cham` = " . $_GET['id'];	
 	$msg = 'Chamado assumido';
@@ -32,9 +30,9 @@ if(isset($_GET['id']) and isset($_GET['tec'])){
 $result = $conn->query($sql);
 //echo $sql;
 if ($result > 0) {
-	echo "<script type='text/javascript'>alert(\"" . $msg . "\");";
-	echo "javascript:window.location='Mostrar.php';</script>";
-	//header("Location: home.php");
+	//echo "<script type='text/javascript'>alert(\"" . $msg . "\");";
+	//echo "javascript:window.location='Mostrar.php';</script>";
+	header("Location: Mostrar.php?ch=1&msg=" . $msg);
 		exit();
 }else{
 	echo "<script type='text/javascript'>alert('Falha.');";

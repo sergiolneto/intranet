@@ -12,7 +12,8 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-$sql = "SELECT * FROM `ferias_rh`,`login_intra` WHERE `ferias_rh`.`id_colab` LIKE `login_intra`.`id`";
+$sql = "SELECT * FROM `ferias_rh`,`login_intra` WHERE `ferias_rh`.`id_colab` LIKE `login_intra`.`id`  AND `ferias_rh`.`data_fim` > '" . date("Y-m-d", strtotime("-3 month", strtotime(date("Y-m-d")))) . "'";
+//echo($sql);
 $result = $conn->query($sql);
 //print_r($result);
 function data($data){
@@ -72,6 +73,29 @@ tr:nth-child(even) {
 				<th>Ação</th>
 			</tr>
 <?php
+		$registro = $_SESSION['registro'];
+		$limite = $_SESSION['limite'];
+		if($registro){
+ 			$segundos = time()- $registro;
+		}
+		if($segundos>$limite){
+			echo "<script>
+				function problema(){
+    				swal({
+					title: 'Tempo de Uso', 
+					text: 'Excedido o tempo de invatividade', 
+					type: 'warning'}).then((result) => {
+						if(result.value){
+							location.replace('logout.php');
+						}
+					})
+				}
+				problema();
+				</script>";
+
+		}else{
+ 			$_SESSION['registro'] = time();
+		}
 		//echo 'Next Week: '. date('d-m-Y', strtotime('+3 month')) ."<br>";
 		//$intervalo = new DateInterval('P1Y3M');
   		//print_r($intervalo);	
