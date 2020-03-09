@@ -59,7 +59,10 @@ tr:nth-child(even) {
 			function solferias(x, status){				
 		 		//alert(status);
 				location.replace("rh_db.php?id=" + x + "&status=" + status);
-			}	
+			}
+		function voltar(){
+	window.location='home.php';
+}
 		</script>
 		<div id="header"></div>
 	<center><table>
@@ -100,6 +103,7 @@ tr:nth-child(even) {
 		//$intervalo = new DateInterval('P1Y3M');
   		//print_r($intervalo);	
 		//echo $intervalo->format('%y ano e %m meses');	
+		$i=0;
 	while($row = $result->fetch_assoc()) {
 		//print_r($row);
 		$idfer = $row['id_fer'];
@@ -132,8 +136,10 @@ tr:nth-child(even) {
 			}else{
 				echo("</tr>");
 			}
+
 	}
 	?>
+		
 <footer class="pe">
 	<a href="home.php">Voltar</a>
 </footer>

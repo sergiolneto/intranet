@@ -174,13 +174,13 @@ tr:nth-child(even) {
 				<td>" . $status . "</td>" 
 			);
 			if($_SESSION['perm'] == 4 and $tecnico == "" or $_SESSION['perm'] == 0){
-				echo("<td><button value='Assumir' id=\"" .$idcham . "\" onclick='assumir(this.id)'>Assumir</button></td>
+				echo("<td><button value='Assumir' id=\"" .$idcham . "\" class='button' onclick='assumir(this.id)'>Assumir</button></td>
 				
 				</tr>");
 			}
 			if($tecnico == $_SESSION['nome'] or $_SESSION['perm'] == 0){
-				echo("<td><button value='Encerrar' id=\"" .$idcham . "\" onclick='fechar(this.id,\"". $tecnico ."\")'>Encerrar</button>
-				<button value='Detalhes' id=\"" . $idcham . "\" onclick='detalhes(this.id, \"" . $descr . "\", \"" . $clie ."\" )'>Detalhes</button></td>
+				echo("<td><button value='Encerrar' id=\"" .$idcham . "\" onclick='fechar(this.id,\"". $tecnico ."\")' class='button'>Encerrar</button>
+				<button value='Detalhes' id=\"" . $idcham . "\" onclick='detalhes(this.id, \"" . $descr . "\", \"" . $clie ."\" )' class='button'>Detalhes</button></td>
 				</tr>");
 			}else{
 				echo("</tr>");

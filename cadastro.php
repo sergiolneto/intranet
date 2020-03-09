@@ -82,7 +82,7 @@ Permissão:
  ?>
 	</select>
 </br>
-	<input type="submit" name="enviar" value="Enviar">
+	<input type="submit" name="enviar" class='button' value="Enviar">
 </form>
 </center>
 <footer class="pe">
