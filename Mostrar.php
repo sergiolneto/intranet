@@ -85,6 +85,7 @@ tr:nth-child(even) {
 					inputAttributes: {
     					autocapitalize: 'off'
   					},
+					allowOutsideClick: false,
   					showCancelButton: true,
 					confirmButtonText: 'Encerrar',
 					cancelButtonText: 'Cancelar'
@@ -125,29 +126,6 @@ tr:nth-child(even) {
 				<th>Status</th>
 			</tr>
 	<?php
-		$registro = $_SESSION['registro'];
-		$limite = $_SESSION['limite'];
-		if($registro){
- 			$segundos = time()- $registro;
-		}
-		if($segundos>$limite){
-			echo "<script>
-				function problema(){
-    				swal({
-					title: 'Tempo de Uso', 
-					text: 'Excedido o tempo de invatividade', 
-					type: 'warning'}).then((result) => {
-						if(result.value){
-							location.replace('logout.php');
-						}
-					})
-				}
-				problema();
-				</script>";
-
-		}else{
- 			$_SESSION['registro'] = time();
-		}
 		$x = 0;
 		//echo($result->num_rows);
 		if (isset($result) and $result->num_rows != $x) {
@@ -173,14 +151,16 @@ tr:nth-child(even) {
     			<td>" . $tecnico . "</td>
 				<td>" . $status . "</td>" 
 			);
-			if($_SESSION['perm'] == 4 and $tecnico == "" or $_SESSION['perm'] == 0){
+			if($_SESSION['perm'] == 5 and $tecnico == "" or $_SESSION['perm'] == 0){
 				echo("<td><button value='Assumir' id=\"" .$idcham . "\" class='button' onclick='assumir(this.id)'>Assumir</button></td>
 				
 				</tr>");
 			}
 			if($tecnico == $_SESSION['nome'] or $_SESSION['perm'] == 0){
-				echo("<td><button value='Encerrar' id=\"" .$idcham . "\" onclick='fechar(this.id,\"". $tecnico ."\")' class='button'>Encerrar</button>
-				<button value='Detalhes' id=\"" . $idcham . "\" onclick='detalhes(this.id, \"" . $descr . "\", \"" . $clie ."\" )' class='button'>Detalhes</button></td>
+				echo("<td><button value='Encerrar' id=\"" .$idcham . "\" onclick='fechar(this.id,\"". $tecnico ."\")' class='button'>Encerrar</button>");
+			}
+			if($_SESSION['perm' ] == 5 or $_SESSION['perm'] == 2 or $_SESSION['perm'] == 0){
+				echo("<button value='Detalhes' id=\"" . $idcham . "\" onclick='detalhes(this.id, \"" . $descr . "\", \"" . $clie ."\" )' class='button'>Detalhes</button></td>
 				</tr>");
 			}else{
 				echo("</tr>");

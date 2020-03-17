@@ -7,8 +7,9 @@
 <script src="sweetalert2.min.js"></script>
 <?php
 session_start();
+require("db.php");
 //print_r($_POST);
-	echo ".";
+//	echo ".";
 if($_POST['descham'] == ""){
 	echo "<script>
 	function problema(){
@@ -62,20 +63,9 @@ if(empty($assunto)){
 	$assunto = $_POST['descham'];
 }
 //echo "</br>" . $assunto . "</br>";
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "intra_iso";
 
-// Create connection
-$conn = new mysqli($servername, $username, $password, $dbname);
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-	
 $sql = "INSERT INTO `chamados_ti` (`id_cham`, `tecnico`, `data_abertura`, `topico`, `assunto`, `descric`, `cliente`, `status`) VALUES (NULL, '', '" . date('d/m/Y H:i') . "', '" . $_POST['topicos'] . "', '" . $assunto . "', '" . $_POST['descham'] . "', '" . $_SESSION['nome'] . "', '')";
-$result = $conn->query($sql);
+$result = dbgeral($sql);
 $_SESSION['msg'] = $_POST['topicos'] . "<br>" . $assunto . "<br>" . $_POST['descham'] .
 	"</br>";
 //echo $_SESSION['msg'];
@@ -113,6 +103,4 @@ if ($result > 0) {
 	</script>";
 		exit();
 }
-
-$conn->close();
 ?>

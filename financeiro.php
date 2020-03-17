@@ -53,6 +53,21 @@ label{
 	background: rgba(255, 255, 255, 0.5);
 	/*background: rgba(3, 7, 139, 0.5);*/
 }
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
 	</style>
 </head>
 <body>
@@ -81,36 +96,82 @@ function clicked(id){
 		}
 	})
 	};
+function inativo(){
+	swal.fire({
+		title: "Insira sua senha:",
+		input: 'password',
+		inputPlaceholder: 'digite sua senha',
+		type: 'warning',
+		inputAttributes: {
+			autocapitalize: 'off'
+		},
+		allowOutsideClick: false,
+		showCancelButton: true,
+		confirmButtonText: 'OK',
+		cancelButtonText: 'Cancelar'
+	}).then((result) => {
+		if(result.value){
+			var sql = <?php 
+			$result = dbgeral($query);
+			if ($result->num_rows > 0) {
+				while($row = $result->fetch_assoc()) {
+					$sql = $row['password'];
+				}
+			}
+			$_SESSION['registro'] = time();
+			echo json_encode($sql);
+			?>;
+			if(sql == result.value){
+				swal('Liberado','Continue as atividades','success');
+			}else{
+				swal('Senha incorreta','logue novamente','error').then((result) =>{
+					if(result.value){
+						location.replace("logout.php");
+					}
+				})
+				
+			}
+		}else{
+			swal('','','error');
+		}
+	})
+}
+function detalhes(id, desc, clie){
+				var detalhes = "Detalhes: " + desc + " Aberto por: " + clie;
+				swal({
+					title: 'Descrição',
+					text: detalhes,
+					type: 'info',
+					showCancelButton: false,
+					confirmButtonColor: '#28B463',
+					confirmButtonText: 'OK'
+				})
+				//
+				//alert(detalhes);
+			}
 </script>
 <body>	
 	
 <div id="header">
 <?php 
-	$registro = $_SESSION['registro'];
+	//print_r($_GET);
+$registro = $_SESSION['registro'];
 $limite = $_SESSION['limite'];
+$nome = $_SESSION['nome'];	
 if($registro){
+	//echo (time() - $registro);
  $segundos = time()- $registro;
 }
-	//var_dump($segundos>$limite);
+	//echo $segundos;
 if($segundos>$limite){
-echo "<script>
-	function problema(){
-    				swal({
-					title: 'Tempo de Uso', 
-					text: 'Excedido o tempo de invatividade', 
-					type: 'warning'}).then((result) => {
-						if(result.value){
-							location.replace('logout.php');
-						}
-					})
-	}
-	problema();
-	</script>";
-
+ echo '<script>
+    window.onload = function(){ inativo(); };
+    </script>';
 }
 else{
  $_SESSION['registro'] = time();
 }
+	$query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'";
 	if(isset($_GET['fin']) && $_GET['fin'] != ""){
         switch($_GET['fin']){
             case 'esc': 
@@ -122,7 +183,7 @@ else{
 				$lim = $_GET['fin'];
 				break;
 			case 'gra':
-				echo("<H2>MATERIAS DA GRÁFICA");
+				echo("<H2>MATERIAS DA GRÁFICA</h2>");
 				$gra  = $_GET['fin'];
 				break;
 			case 'past':
@@ -134,8 +195,12 @@ else{
 				$ree = $_GET['fin'];
 				break;
 			case 'dental':
-				echo("<h2>Materias Dental");
+				echo("<h2>Materias Dental</h2>");
 				$dental = $_GET['fin'];
+				break;
+			case 'aprov':
+				echo("<h2>Aprovações</h2>");
+				$aprov = $_GET['fin'];
 				break;
 		}
 		
@@ -428,10 +493,57 @@ else{
 	<input type="button" class="button" value="Voltar" onClick="voltar()">
 </form>
 </div>
-
 <?php
 	}
+	if(isset($aprov)){
 ?>
+<table>
+			<tr>
+				<th>Numero Pedido</th>
+				<th>Data Solicitação</th>
+				<th>Quantidade de Itens</th>
+				<th>Status</th>
+				<th>Ação</th>
+			</tr>
+	<?php 
+		$x = 0;
+		$result = dbgeral("SELECT * FROM `pedidos_fin`");
+		if (isset($result) and $result->num_rows != $x) {
+	    while($row = $result->fetch_assoc()) {
+		$idped = $row['id'];
+        $iditens = $row["id_itens"];
+		$arr = explode(",", $iditens);
+		//print_r($arr);
+			//echo(count($arr)-1 . "</br>");
+			$qtditens = count($arr)-1;
+		$iduni = $row["id_unidade"];
+		$datasol = $row['data_solicitacao'];
+		$status = $row["status"];
+			if($status == "Concluido"){
+				$x = $x+1;
+				continue;
+			}
+		echo("<tr>
+				<td>" . $idped . "</td>
+    			<td>" . $datasol . "</td>
+				<td>" . $qtditens . "</td>
+				<td>" . $status . "</td>
+				<td><button class='button'>Aprovar</button>
+				<button class='button'>Reprovar</button>
+				<button class='button'>Detalhes</button></td>" 
+			 	
+			);
+			
+	}
+}
+		//$arr = explode(",", $itens);
+		//print_r($arr);
+					 
+					 
+					 
+					 }
+	//print_r($_SESSION);
+	?>
 <footer class="pe">
 	<a href="home.php">Voltar</a>
 </footer>

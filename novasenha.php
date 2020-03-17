@@ -19,6 +19,7 @@ echo '.';
 				swal.fire({
 					title: "Digite uma nova senha",
 					input: 'password',
+					inputPlaceholder: 'Nova Senha',
 					inputAttributes: {
     					autocapitalize: 'off'
   					},

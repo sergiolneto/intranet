@@ -1,5 +1,4 @@
 <?php
-
 function dbgeral($sql){
 	$servername = "localhost";
 	$username = "root";

@@ -1,9 +1,7 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
 <head>
-<meta charset="utf-8">
-<title>Abertura de Chamados</title>
-<link href="ISOIntra.css" rel="stylesheet" type="text/css">
+	<title>INTRANET ISO</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link href="ISOIntra.css" rel="stylesheet" type="text/css"> 
@@ -17,41 +15,86 @@
 	<link href="sweetalert2.min.css" rel="stylesheet"/>
 	<script src="jquery.min.js"></script>
 	<script src="sweetalert2.min.js"></script>
-	</head>
-<body>
-<script type="text/javascript">
-function voltar(){
-	window.location='home.php';
-}
-</script>
+</head>
 <?php
 session_start();
-
+date_default_timezone_set("America/Sao_Paulo");
+require("db.php");
+//print_r(($_COOKIE));
+//var_dump(isset($_SESSION['nome']));
+if(isset($_SESSION['nome'])){
+	$nome = $_SESSION['nome'];
+	$login = $_SESSION['login'];
+}else{
+	$nome = "Teste";
+}
+if(isset($_SESSION['perm'])){
+	$perm = $_SESSION['perm'];
+}else{
+	$perm = 0;
+}
 $registro = $_SESSION['registro'];
 $limite = $_SESSION['limite'];
 if($registro){
  $segundos = time()- $registro;
 }
 if($segundos>$limite){
-echo "<script>
-	function problema(){
-    				swal({
-					title: 'Tempo de Uso', 
-					text: 'Excedido o tempo de invatividade', 
-					type: 'warning'}).then((result) => {
-						if(result.value){
-							location.replace('logout.php');
-						}
-					})
-	}
-	problema();
-	</script>";
-
+ echo '<script>
+    window.onload = function(){ inativo(); };
+    </script>';
 }
 else{
  $_SESSION['registro'] = time();
 }
+	$query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'";
+		//echo $query;
 ?>
+<script type="application/javascript">
+function inativo(){
+	swal.fire({
+		title: "Insira sua senha:",
+		input: 'password',
+		inputPlaceholder: 'digite sua senha',
+		type: 'warning',
+		inputAttributes: {
+			autocapitalize: 'off'
+		},
+		allowOutsideClick: false,
+		showCancelButton: true,
+		confirmButtonText: 'OK',
+		cancelButtonText: 'Cancelar'
+	}).then((result) => {
+		if(result.value){
+			var sql = <?php 
+			$result = dbgeral($query);
+			if ($result->num_rows > 0) {
+				while($row = $result->fetch_assoc()) {
+					$sql = $row['password'];
+				}
+			}
+			$_SESSION['registro'] = time();
+			echo json_encode($sql);
+			?>;
+			if(sql == result.value){
+				swal('Liberado','Continue as atividades','success');
+			}else{
+				swal('Senha incorreta','logue novamente','error').then((result) =>{
+					if(result.value){
+						location.replace("logout.php");
+					}
+				})
+				
+			}
+		}else{
+			swal('','','error');
+		}
+	})
+}
+function voltar(){
+		window.location='home.php';
+}
+</script>
+<body>
 <div id="header"><center><h2>Abertura de chamados</h2></center></div>
 </br>
 <center>

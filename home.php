@@ -20,10 +20,9 @@
 session_start();
 date_default_timezone_set("America/Sao_Paulo");
 require("db.php");
-//print_r(($_SESSION));
-//var_dump(isset($_SESSION['nome']));
 if(isset($_SESSION['nome'])){
 	$nome = $_SESSION['nome'];
+	$login = $_SESSION['login'];
 }else{
 	$nome = "Teste";
 }
@@ -37,27 +36,59 @@ $limite = $_SESSION['limite'];
 if($registro){
  $segundos = time()- $registro;
 }
+	//echo $segundos;
 if($segundos>$limite){
-echo "<script>
-	function problema(){
-    				swal({
-					title: 'Tempo de Uso', 
-					text: 'Excedido o tempo de invatividade', 
-					type: 'warning'}).then((result) => {
-						if(result.value){
-							location.replace('logout.php');
-						}
-					})
-	}
-	problema();
-	</script>";
-
+ echo '<script>
+    window.onload = function(){ inativo(); };
+    </script>';
 }
 else{
  $_SESSION['registro'] = time();
 }
+	$query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'";
 ?>
-
+<script type="application/javascript">
+function inativo(){
+	swal.fire({
+		title: "Insira sua senha:",
+		input: 'password',
+		inputPlaceholder: 'digite sua senha',
+		type: 'warning',
+		inputAttributes: {
+			autocapitalize: 'off'
+		},
+		allowOutsideClick: false,
+		showCancelButton: true,
+		confirmButtonText: 'OK',
+		cancelButtonText: 'Cancelar'
+	}).then((result) => {
+		if(result.value){
+			var sql = <?php 
+			$result = dbgeral($query);
+			if ($result->num_rows > 0) {
+				while($row = $result->fetch_assoc()) {
+					$sql = $row['password'];
+				}
+			}
+			$_SESSION['registro'] = time();
+			echo json_encode($sql);
+			?>;
+			if(sql == result.value){
+				swal('Liberado','Continue as atividades','success');
+			}else{
+				swal('Senha incorreta','logue novamente','error').then((result) =>{
+					if(result.value){
+						location.replace("logout.php");
+					}
+				})
+				
+			}
+		}else{
+			location.replace("logout.php");
+		}
+	})
+}
+</script>
 <body>
 <div class="menu-container">
  <ul class="menu clearfix">
@@ -71,12 +102,17 @@ else{
 					<li><a href="financeiro.php?fin=lim">Limpeza</a></li>
 					<li><a href="financeiro.php?fin=gra">Gráfica</a></li>
 					<li><a href="financeiro.php?fin=dental">Dental</a></li>
-					<!--
-					<li><a href="financeiro.php?fin=past">Pastas</a></li>
-					<li><a href="financeiro.php?fin=diversos">diversos</a></li>-->
+					<li><a href="financeiro.php?fin=aprov">Aprovações</a></li>
 				</ul>
 			</li>
-			<li><a href="financeiro.php?fin=ree">Reembolsos</a></li>
+			<li><a href="financeiro.php?fin=ree">Reembolsos</a>
+				<ul class="sub-menu">
+					<li><a href="#">Relatorios</a></li>
+					<li><a href="#">Aprovações</a></li>
+				</ul>
+			</li>
+			<li><a href="#">Relatorio Geral</a></li>
+			<li><a href="#">Relatorio Aprovados</a></li>
 		</ul>
 		
 
@@ -87,21 +123,20 @@ else{
 			<li><a href:"#">Unidades</a>
 				<ul class="sub-menu">
 					<li><a href="rh.php?rh=manu">Manutenção</a></li>
-					<li><a href="rh.php?rh=req">Requisição de mateiral</a></li>
-					<li><a href="rh.php?rh=admw">Avisos</a></li>
+					<li><a href="rh.php?rh=req">Solicitação de mateiral</a></li>
 				</ul>
 			</li>
 		</ul>
 	</li>
 	<li><a href="#">Convênios</a>
 		<ul class="sub-menu">
-			<li><a href="#">Glosas</a>
+			<!--<li><a href="#">Glosas</a>
 				<ul class="sub-menu">
 					<li><a href="rh.php?rh=conv">Lançamentos</a></li>
 					<li><a href="rh.php?rh=hist"> Histórico</a></li>
 				</ul>
-			</li>
-			<li><a href="#">FAQ</a></li>
+			</li>-->
+			<li><a href="faqconv.php">FAQ</a></li>
 		</ul>
 	</li>
 	<li><a href="#">imagens</a>
@@ -119,39 +154,67 @@ else{
 		</ul>
 	<li><a href="#">service desk</a>
 		<ul class="sub-menu">
-			<li><a href="chamados.php">abertura de chamado</a>
-			<li><a href="Mostrar.php">status de chamado</a>
-			<li><a href="#">Avisos</a>
+			<li><a href="chamados.php">abertura de chamado</a></li>
+			<li><a href="Mostrar.php">status de chamado</a></li>
+			<li><a href="#">Relatórios</a></li>
 	<?php 
-			if($perm == 4 or $perm == 0){?>
+			if($perm == 5 or $perm == 0){?>
 				<li><a href="cadastro.php">Cadastro</a></li>
 	<?php   } ?>
 		</ul>
 	</li>
-	 <?php if($perm == 1 or $perm == 0){ ?>
-	 <li><a href="diretoria.php">diretoria</a></li>
+	 <?php if($perm == 1 or $perm == 2 or $perm == 0){ ?>
+	 <li><a href="diretoria.php">diretoria</a>
+	 	<ul class="sub-menu">
+			<li><a href="#">Aprovações</a></li>
+			<li><a href="#">Relatorio Geral</a></li>
+		 </ul>
+	 </li>
 	 <?php }else{?>	 
 	 <li><a href="rh.php?rh=dir">diretoria</a></li>
 	 <?php } 
-	 if($perm == 3 or $perm == 0){
+	 if($perm == 4 or $perm == 2 or $perm == 0){
 		echo("<li><a href='Mostrarrh.php'>Talentos Humanos</a>");
 	 }else{
 	 ?>
 	 <li><a href="#">Talentos humanos</a>
 	<?php } ?>
 		<ul class="sub-menu">
-            <li><a href="rh.php?rh=fer" >Solicitação de férias</a></li>
-			<li><a href="rh.php?rh=banc">Solicitação de uso de banco de horas</a></li>
-			<li><a href="rh.php?rh=cont">Contratação de pessoal</a></li>
-			<li><a href="rh.php?rh=mov">substituição de pessoal</a></li>
-			<li><a href="rh.php?rh=emp">emprestimo de pessoal</a></li>
+            <li><a href="rh.php?rh=fer" >Solicitação de férias</a>
+				<ul class="sub-menu">
+					<li><a href="#">Relatórios</a></li>
+					<li><a href="#">Aprovações</a></li>
+				</ul>
+			</li>
+			<!--<li><a href="rh.php?rh=banc">Solicitação de uso de banco de horas</a>
+				<ul class="sub-menu">
+					<li><a href="#">Aprovações</a></li>
+				</ul></li>-->
+			<li><a href="rh.php?rh=cont">Contratação de pessoal</a>
+				<ul class="sub-menu">
+					<li><a href="#">Aprovações</a></li>
+				</ul></li>
+			<li><a href="rh.php?rh=mov">substituição de pessoal</a>
+				<ul class="sub-menu">
+					<li><a href="#">Aprovações</a></li>
+				</ul></li>
+			<li><a href="rh.php?rh=emp">emprestimo de pessoal</a>
+				<ul class="sub-menu">
+					<li><a href="#">Aprovações</a></li>
+				</ul></li>
 			<li><a href="rh.php?rh=uni">uniformes</a>
 				<ul class="sub-menu">
-					<li><a href="rh.php?rh=qtd">Quantidade</a></li>
-					<li><a href="rh.php?rh=tam">Tamanho</a></li>
+					<li><a href="rh.php?rh=uni">Solicitações</a></li>
+					<li><a href="#">Aprovações</a></li>
 				</ul>
 			</li>
         </ul>	
+	</li>
+	  <li><a href="#">Aprovações</a>
+	 <ul class="sub-menu">
+		 <li><a href="#">Aprovações</a></li>
+		 <li><a href="#">Relatorio Geral</a></li>
+	 </ul>
 	</li>
 </div>
 <div id="conteudo-left">

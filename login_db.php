@@ -10,10 +10,10 @@
 </head>
 <?php
 session_start();
-require_once("db.php");
+require("db.php");
 //print_r($_COOKIE);
 date_default_timezone_set("America/Sao_Paulo");
-$tempolimite = 300;
+$tempolimite = 600;
 $_SESSION['registro'] = time();
 $_SESSION['limite'] = $tempolimite;
 if(isset($_COOKIE['senha'])){
@@ -42,20 +42,9 @@ if(isset($_COOKIE['senha'])){
 	$login = $_SESSION['login'] = $_POST['login'];
 	$senha = $_POST['passw'];
 }
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "intra_iso";
-
-// Create connection
-$conn = new mysqli($servername, $username, $password, $dbname);
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
 
 $sql = "SELECT * FROM login_intra WHERE userName = '" . $login . "' and password = '" . $senha . "'";
-$result = $conn->query($sql);
+$result = dbgeral($sql);
 //echo "<BR>" . $sql . "<br>";
 //print_r($result);
 if ($result->num_rows > 0) {
@@ -84,5 +73,4 @@ if ($result->num_rows > 0) {
 	$_SESSION['tlog'] = "Login incorreto";
    header("Location: index.php");
 }
-$conn->close();
 ?>

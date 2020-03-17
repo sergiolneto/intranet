@@ -2,6 +2,9 @@
 session_start();
 require_once("db.php");
 $msg = "Teste"; 
+	$login = 'sneto';
+
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -74,17 +77,73 @@ $msg = "Teste";
 }
 </style>
 <script type="text/JavaScript">
-
- 	function teste() {
-		Swal.fire({
-		  icon: 'warning',
-		  title: 'Oops...',
-		  text: 'Something went wrong!',
-			type: 'success',
-		  footer: '<a href>Why do I have this issue?</a>'
-		})
+function dbjs(){
+	var sql = <?php 
+		$result = dbgeral("SELECT password FROM `login_intra`  WHERE `UserName` = 'sneto'");
+		if ($result->num_rows > 0) {
+			while($row = $result->fetch_assoc()) {
+				$sql = $row['password'];
+			}
+		}
+		echo($sql);
+		?>;
+	document.getElementById("demo").innerHTML = "oi";
+	if(sql == 4321){
+		
+		//swal('senha','','success');
 	}
+}
 
+function teste() {
+	swal('','','info');
+}
+function inativo(){
+				swal.fire({
+					title: "Insira sua senha:",
+					input: 'password',
+					inputPlaceholder: 'dige sua senha',
+					type: 'warning',
+					inputAttributes: {
+    					autocapitalize: 'off'
+  					},
+					allowOutsideClick: false,
+  					showCancelButton: true,
+					confirmButtonText: 'OK',
+					cancelButtonText: 'Cancelar'
+				}).then((result)=> {
+					if(result.value){
+						
+						var sql = <?php 
+						$result = dbgeral("SELECT password FROM `login_intra`  WHERE `UserName` = 'gsilva'");
+						if ($result->num_rows > 0) {
+							while($row = $result->fetch_assoc()) {
+								$sql = $row['password'];
+								//echo("alert(". $sql .")");
+							}
+						}
+						echo($sql);
+						?>;
+						if(result.value == sql){
+							swal('','','success');
+						}else{
+							swal('','','error');
+						}
+					}else{
+						swal({
+							title: 'Tempo de invatividade',
+							text: 'Você esta sendo deslogado!',
+							allowEscapeKey: false,
+							allowOutsideClick: false,
+							showCancelButton: false,
+							confirmButtonText: 'OK',
+						}).then((result) => {
+						if(result.value){
+							location.replace('logout.php');
+						}
+					});
+					}
+				});
+	}
 </script>
 </head>
 <body>
@@ -96,8 +155,11 @@ $msg = "Teste";
     <div id="dialogboxfoot"></div>
   </div>
 </div>
-		<button class="button" onclick="teste()">Custom Modificado</button>
-
+<button class="button" onclick="inativo()">Problema</button>
+<button class="button" onClick="teste()">Teste</button>
+<button class="button" onClick="dbjs()">banco</button>
+	<p id="demo"></p>
+<!--
 <div class='body'>
 	<div class="sidebar"></div>
 	<div class="main">
@@ -128,5 +190,6 @@ $msg = "Teste";
 	</div>
 	</div>
 	</div>
+-->
 </body>
 </html>

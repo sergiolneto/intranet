@@ -1,30 +1,6 @@
 <?php
 session_start();
 require("db.php");
-$registro = $_SESSION['registro'];
-$limite = $_SESSION['limite'];
-if($registro){
- $segundos = time()- $registro;
-}
-if($segundos>$limite){
-echo "<script>
-	function problema(){
-    				swal({
-					title: 'Tempo de Uso', 
-					text: 'Excedido o tempo de invatividade', 
-					type: 'warning'}).then((result) => {
-						if(result.value){
-							location.replace('logout.php');
-						}
-					})
-	}
-	problema();
-	</script>";
-
-}
-else{
- $_SESSION['registro'] = time();
-}
 ?>
 <!doctype html>
 <html>
@@ -39,13 +15,17 @@ else{
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
 <link rel="manifest" href="img/site.webmanifest">
 <link rel="mask-icon" href="img/safari-pinned-tab.svg" color="#5bbad5">
-<meta name="msapplication-TileColor" content="#ffffff">
-<meta name="theme-color" content="#ffffff">
+<meta name="msapplication-TileColor" content="#000000">
+<meta name="theme-color" content="#000000">
 <link href="sweetalert2.min.css" rel="stylesheet"/>
 <script src="jquery.min.js"></script>
 <script src="sweetalert2.min.js"></script>
 </head>
-
+<script type="application/javascript">
+	function voltar(){
+			window.location='home.php';
+		}
+	</script>
 <body>
 <div id="header"><center><h2></h2></center></div>
 	<center>
@@ -82,7 +62,8 @@ Permissão:
  ?>
 	</select>
 </br>
-	<input type="submit" name="enviar" class='button' value="Enviar">
+	<input type="submit" name="enviar" class='button' value="Enviar"/>
+<input type="button" onClick="voltar()" value="Voltar" class="button">
 </form>
 </center>
 <footer class="pe">

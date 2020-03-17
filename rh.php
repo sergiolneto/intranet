@@ -20,29 +20,37 @@ function data($data){
 	<link rel="mask-icon" href="img/safari-pinned-tab.svg" color="#5bbad5">
 	<meta name="msapplication-TileColor" content="#ffffff">
 	<meta name="theme-color" content="#ffffff">
+	<link href="sweetalert2.min.css" rel="stylesheet"/>
+	<script src="jquery.min.js"></script>
+	<script src="sweetalert2.min.js"></script>
 </head>
 <body>
 <script>
 function clicked() {
-	/* swal({
-					title: 'Envio de Solicitação', 
-					text: 'Confirma envio?', 
-					type: 'question',
-					showCancelButton: true,
-					cancelButtonColor: '#ff0000',
-					confirmButtonColor: '#28B463',
-					confirmButtonText: 'OK'}).then((result) => {
-						if(result.value){
-							yourformelement.submit();
-						}else{
-							return false;
-						}
-					})*/
-      if (confirm('Confirma envio?')) {
+	 swal({
+  				title: 'Enviar',
+  				text: "Deseja enviar essa solicitação",
+  				type: 'question',
+  				showCancelButton: true,
+  				confirmButtonColor: '#28B463',
+  				cancelButtonColor: '#d33',
+  				confirmButtonText: 'Enviar',
+  				cancelButtonText: 'Cancelar'
+			}).then((result) => {
+				if (result.value) {
+					 ferias.submit();
+    				swal('', '', 'success')
+					//location.replace("assumir_db.php?id=" + idtest);
+  				}else{
+	  				swal('', '', 'error')
+					return false;
+  				}
+			})
+     /* if (confirm('Confirma envio?')) {
            yourformelement.submit();
        } else {
            return false;
-       }
+       }*/
     }
 	
 function voltar(){
@@ -58,19 +66,6 @@ if($registro){
  $segundos = time()- $registro;
 }
 if($segundos>$limite){
-echo "<script>
-	function problema(){
-    				swal({
-					title: 'Tempo de Uso', 
-					text: 'Excedido o tempo de invatividade', 
-					type: 'warning'}).then((result) => {
-						if(result.value){
-							location.replace('logout.php');
-						}
-					})
-	}
-	problema();
-	</script>";
 
 }
 else{
@@ -190,20 +185,24 @@ else{
 	}
 			//print_r($result);
 			//if(empty($result->num_rows)){echo "Oi";}
+		$abonopec = 0;
 			if(isset($_GET['rh']) and $_GET['rh'] == 'fer'){
 				//echo("<script>alert('get ferias');</script>");
 				while($row = $result->fetch_assoc()) {
+					//print_r($row);
+					//echo "</br>" . $row['abono'];
+					
 					if($row['status'] == "Aprovado" or $row['status'] == "Pendente"){
 								$idfer = $row['id_fer'];
         						$nomecolab = $row["realName"];
+								//var_dump($row['data_inc'] > 0);
 								$inifer = data($row["data_inc"]);
 								$dateT = date("d/m/Y", strtotime("+13 month"));
-								//echo $inifer . " " . $dateT;
-								if($inifer > $dateT){
-									//echo "teste";
-									$res = dbgeral("UPDATE `ferias_rh` 
-									SET `status` = 'Histórico' WHERE `id_fer` =" . $idfer);
-									//header("Location: rh.php?rh=fer");	
+								//echo $inifer;
+								if($row['status'] == "Aprovado"){
+									if(strtotime($row["data_fim"]) <= strtotime(date('Y-m-d', strtotime('-3 month')))){
+											$res = dbgeral("UPDATE `ferias_rh` SET `status` = 'Histórico' WHERE `id_fer` =" . 	$idfer);
+									}						
 								}
 								$fimfer = data($row["data_fim"]);
 								if($row['solc_13'] == 0){
@@ -211,23 +210,32 @@ else{
 								}else{
 									$solc13 = "Sim";
 								}
+						//var_dump($row['abono'] <> 0);
+								if($row['abono'] == 0){
+									$abono = "Não";
+									
+								}else{
+									$abono = "Sim";
+								}
 								$status = $row["status"];
 								echo("	<center><table>
 									<tr>
 									<th>ID</th>
 									<th>Colaborador</th>
 									<th>Solicitação de 13º</th>
+									<th>Abono Pecuniario</th>
 									<th>Data Inicial</th>
 									<th>Data Final</th>
 									<th>Status</th>
 								</tr>
 								<tr>
-									<td>" . $idfer . "</td>
-    								<td>" . $nomecolab . "</td>
-									<td>" . $solc13 ."</td>
-									<td>" . $inifer . "</td>
-    								<td>" . $fimfer . "</td>	
-									<td>" . $status . "</td>
+									<td>$idfer</td>
+    								<td>$nomecolab</td>
+									<td>$solc13</td>
+									<td>$abono</td>
+									<td>$inifer</td>
+    								<td>$fimfer</td>	
+									<td> $status</td>
 								</tr>" 
 								);
 					}
@@ -238,17 +246,16 @@ else{
 					if($linha == 0){
 		?>
 		</p>
-		<form action="rh_db.php?mail=<?php echo $_GET['rh']; ?>" method="post">
+		<form action="rh_db.php" method="post" name="ferias">
 		<?php
 				
-					echo "<input type='radio' name='ferias' value='com 13'> Com 13&ordm;</br>
+					echo ("<input type='radio' name='ferias' value='com 13'> Com 13&ordm;</br>
   					<input type='radio' name='ferias' value='sem 13'> Sem 13&ordm;</br>
-					Selecione data do inicio das férias  
-					<input id='dataini' name='dataini' min= '" . date("Y-m-d") . "' type='date' required='required'></br>
-					Selecione data para o fim das férias
-					<input  type='date' id='datafim' name='datafim' min='" . date("Y-m-d") . "' required='required'></br>";
+					<input type='radio' name='abono' value='com abono'</br>
+					<label for='abono'>Abono pecuniario 10 dias</label></br>
+					<input type='radio' name='abono' value='sem abono'><label for='abono'>Sem Abono pecuniario</label></br>");
 		?>
-			<textarea name="msg"></textarea></br></br>
+			
 			<input type="button" onclick="return clicked();" value="Enviar" class="button">
 			<input type="button" onClick="voltar()" value="Voltar" class="button">
 		</form>
@@ -259,8 +266,8 @@ else{
 				//echo("<script>alert('Else');</script>");
 ?>
 		</p>
-		<form action="email.php?mail=<?php echo $_GET['rh']; ?>" method="post">
-		<textarea name="msg"></textarea></br></br>
+		<strong><form action="email.phpmail=<?php echo $_GET['rh']; ?>" method="post" name="ferias"></strong>
+		<!--textarea name="msg"></textarea></br></br-->
 			<input type="submit" onclick="return clicked();" value="Enviar" class="button">
 			<input type="button" onClick="voltar()" value="Voltar" class="button">
 		</form>
