@@ -1,0 +1,22 @@
+Relatorio de servicedesk
+habilitar perfil para Administrador - ok
+botão encaminhar para email para donos.
+Diretoria -> Sol
+	  -> relatorios
+th -> "APROVAÇÕES"
+relatorios -> por unidades + cdi com todas as solicitações, separados por mês, abono 10 dias, 
+nome completo, numero de matricula, periodo de gozo,
+opções de 13
+abono 10 pecuniario dias ou sem
+outros -> texto
+
+remover banco de horas - ok
+
+Aprovações -> Aprovações
+	   -> relatorio geral 
+
+Contratação, substituição e imprestimo -> Por Nivel(jr, pleno e senior)
+
+uniformes -> solicitações{ qtd, tam, tipo(calça, camiseta, blusa, jaleco e vestido)
+
+melhor site de hospedagem
