@@ -58,6 +58,7 @@ function inativo(){
 			autocapitalize: 'off'
 		},
 		allowOutsideClick: false,
+		allowEscapeKey: false,
 		showCancelButton: true,
 		confirmButtonText: 'OK',
 		cancelButtonText: 'Cancelar'
@@ -92,7 +93,7 @@ function inativo(){
 <body>
 <div class="menu-container">
  <ul class="menu clearfix">
-	<li><a href="#">Home</a></li>
+	<li><a href="javascript:inativo()">Home</a></li>
 	<!--<li><a href="rh.php?rh=atv">Atendimento virtual</a></li>-->
 	<li><a href="#">Finanças</a>
 		<ul class="sub-menu">
@@ -112,7 +113,7 @@ function inativo(){
 				</ul>
 			</li>
 			<li><a href="#">Relatorio Geral</a></li>
-			<li><a href="#">Relatorio Aprovados</a></li>
+			<li><a href="financeiro.php?fin=relapv">Relatorio Aprovados</a></li>
 		</ul>
 		
 
@@ -139,19 +140,6 @@ function inativo(){
 			<li><a href="faqconv.php">FAQ</a></li>
 		</ul>
 	</li>
-	<li><a href="#">imagens</a>
-		<ul class="sub-menu">
-			<li><a href="#">Tomografia</a>
-				<ul class="sub-menu">
-					<li><a href="rh.php?rh=tomo">Status</a></li>
-				</ul>
-			</li>
-			<li><a href="#">ITERO</a>
-				<ul class="sub-menu">
-					<li><a href="rh.php?rh=itero">Status</a></li>
-				</ul>
-			</li>
-		</ul>
 	<li><a href="#">service desk</a>
 		<ul class="sub-menu">
 			<li><a href="chamados.php">abertura de chamado</a></li>

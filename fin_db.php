@@ -26,80 +26,64 @@ require("db.php");
 	</script>  
 	<?php
 	$i = 0;
-	$itens = "";
-	//print_r($_SESSION);
-		//echo("</br>");
+//print_r($_GET);
+	//var_dump($_GET['fin'] == "rep");
+	if(isset($_POST)){
 	foreach($_POST as $key => $value){
-		$sql = "SELECT * FROM `itens_fin` WHERE item LIKE '" . $key . "'";
-		$res = dbgeral($sql);
-		while($row = $res->fetch_assoc()){
-			$itens = $row['id'] . "," . $itens;
-		}
-	}
-	$sql = "select * from pedidos_fin where id_unidade = " . $_SESSION['uni'];
-	//echo("</br>" . $sql . "</br>");
-	$result = dbgeral($sql);
-	if (isset($result) and $result->num_rows != 0) {
-	    while($row = $result->fetch_assoc()) {
-			//echo($row['data_solicitacao'] . " " . date("Y-m-d") . $_SESSION['uni'] . " == " . $row['id_unidade']);
-			//echo($row['id_itens'] . "</br>");
-			$itens = $itens . $row['id_itens'];
-			if($row['data_solicitacao'] == date("Y-m-d") and $_SESSION['uni'] == $row['id_unidade']){
-				$ress = dbgeral("UPDATE `pedidos_fin` SET `id_itens` = '$itens' WHERE `pedidos_fin`.`id` =" . $row['id']);
-				//break;
+		
+		if(is_int($key)){
+			$qtd =  $value;
+			$sql = "INSERT INTO `pedidos_fin` 
+			(`id`, `id_item`, `quantidade`, `id_unidade`, `data_solicitacao`, `status`) 
+			VALUES (NULL, '$itens', '$qtd','" . $_SESSION['uni'] . "', '" . date("Y-m-d") . "', 'Pendente')";
+			//echo("</br>qtd = $qtd  itens = $itens");
+			$result = dbgeral($sql);
+		}else{
+			$sql = "SELECT * FROM `itens_fin` WHERE item LIKE '" . $key . "'";
+			$res = dbgeral($sql);
+			while($row = $res->fetch_assoc()){
+				$itens = $row['id'];
 			}
-			//print_r($ress);
-		if(isset($ress) and $ress > 0){
-		echo "<script>
-				function funciona(){
-    				swal({
-					title: 'Solicitação', 
-					text: 'Enviada com sucesso', 
-					type: 'success'}).then((result) => {
-						if(result.value){
-							location.replace('home.php');
-						}
-					})
-				};
-				funciona();
-				</script>";
-		exit();
-	}else{
-		echo "<script>
-				function funciona(){
-    				swal({
-					title: 'Solicitação', 
-					text: 'Não enviada', 
-					type: 'error'}).then((result) => {
-						if(result.value){
-							location.replace('home.php');
-						}
-					})
-				};
-				funciona();
-				</script>";
-		exit();
+			}
 	}
-			//print_r($row);
-			//echo "</br>";
-		}
-	}else{
-		//echo"oi";
+	
 		if(!empty($itens)){
-			$sql = "INSERT INTO `pedidos_fin` (`id`, `id_itens`, `id_unidade`, `data_solicitacao`) VALUES (NULL, '$itens', '" . $_SESSION['uni'] . "', '" . date("Y-m-d") . "')";
+			$sql = "INSERT INTO `pedidos_fin` 
+			(`id`, `id_item`, `quantidade`, `id_unidade`, `data_solicitacao`, `status`) 
+			VALUES (NULL, '$itens', '$qtd','" . $_SESSION['uni'] . "', '" . date("Y-m-d") . "', 'Pendente')";
+			//echo $sql;
 		}else{
 			$sql = "";
 		}
-	$result = dbgeral($sql);
-	if($result > 0){
+	}
+	if(isset($_GET) and $_GET['fin'] != 0){
+		//print_r($_GET);
+		$query = "UPDATE `pedidos_fin` SET `quantidade` = " . $_GET['fin'] . "  WHERE `pedidos_fin`.`id` =" . $_GET['id'];
+		$result = dbgeral($query);
+		//echo("</br>$query");
+	}
+	if(isset($_GET) and $_GET['fin'] == "rep"){
+		$query = "UPDATE `pedidos_fin` SET `status` = 'Reprovado' WHERE `pedidos_fin`.`id` =" . $_GET['id'];
+		//echo("</br>$query");
+		$result = dbgeral($query);
+	}
+	if(isset($_GET) and $_GET['aprov'] > 0){
+		$query = "UPDATE `pedidos_fin` SET `status` = 'Aprovado' WHERE `pedidos_fin`.`id` = " . $_GET['aprov'];
+		//echo $query;
+		$result = dbgeral($query);
+	}
+	if(isset($result) && $result > 0){
 		echo "<script>
 				function funciona(){
     				swal({
 					title: 'Solicitação', 
-					text: 'Enviada com sucesso', 
+					text: 'Enviada com sucesso',
+					allowEscapeKey: false,
+					allowOutsideClick: false,
+					allowEnterKey: true,
 					type: 'success'}).then((result) => {
 						if(result.value){
-							location.replace('home.php');
+							location.replace('financeiro.php?fin=aprov');
 						}
 					})
 				};
@@ -113,6 +97,9 @@ require("db.php");
     				swal({
 					title: 'Solicitação', 
 					text: 'Não enviada', 
+					allowEscapeKey: false,
+					allowOutsideClick: false,
+					allowEnterKey: true,
 					type: 'error'}).then((result) => {
 						if(result.value){
 							location.replace('home.php');
@@ -124,7 +111,7 @@ require("db.php");
 				</script>";
 		exit();
 	}
-	}
+
 
 	?>
 </body>
