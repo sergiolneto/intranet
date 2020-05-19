@@ -118,7 +118,7 @@ tr:nth-child(even) {
 	<div id="header"></div>
 	<center><table>
 			<tr>
-				<th>Numero chamdo</th>
+				<th>Número chamado</th>
 				<th>Data Abertura</th>
 				<th>Tópico</th>
 				<th>Assunto</th>

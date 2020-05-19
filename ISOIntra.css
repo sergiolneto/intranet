@@ -345,3 +345,6 @@ select {
 }.aktivLight {
 	font-family: 'aktivLight' !important;
 }
+h2 {
+	text-transform: uppercase;
+}

@@ -9,13 +9,15 @@
 session_start();
 require("db.php");
 //print_r($_POST);
-//	echo ".";
+	echo ".";
 if($_POST['descham'] == ""){
 	echo "<script>
 	function problema(){
     				swal({
 					title: 'Chamado', 
 					text: 'Descreva o problema', 
+					allowOutsideClick: false,
+					allowEscapeKey: false,
 					type: 'warning'}).then((result) => {
 						if(result.value){
 							location.replace('chamados.php');
@@ -75,7 +77,8 @@ if ($result > 0) {
 	function problema(){
     				swal({
 					title: 'Chamado', 
-					text: 'Aberto com sucesso', 
+					text: 'Aberto com sucesso',
+					allowOutsideClick: false,
 					type: 'success'}).then((result) => {
 						if(result.value){
 							location.replace('Mostrar.php');

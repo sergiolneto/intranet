@@ -18,7 +18,7 @@ require("db.php");
 					text: 'Em desenvolvimento!', 
 					type: 'warning'}).then((result) => {
 						if(result.value){
-							location.replace('home.php');
+							//location.replace('home.php');
 						}
 					})
 	}
@@ -26,8 +26,22 @@ require("db.php");
 	</script>  
 	<?php
 	$i = 0;
+//print_r($_POST);
+//echo "</br>";
 //print_r($_GET);
-	//var_dump($_GET['fin'] == "rep");
+//echo "</br>";
+	//var_dump(isset($_GET['fin']));
+	if(isset($_POST['ree'])){
+		 $pac = $_POST['idpac'];
+		$val = $_POST['valor'];
+		$ag = $_POST['ag'];
+		$cc = $_POST['cc'];
+		$mot = $_POST['motivo'] ;
+		$result = null;
+		$sql = "INSERT INTO `reembolso_fin` (`id`, `id_paciente`, `CC`, `AG`, `valor`, `motivo`) VALUES (NULL, '$pac', '$cc', '$ag', '$val', '$mot')";
+		$result = dbgeral($sql);
+		//echo("teste</br>");
+	}
 	if(isset($_POST)){
 	foreach($_POST as $key => $value){
 		
@@ -38,13 +52,8 @@ require("db.php");
 			VALUES (NULL, '$itens', '$qtd','" . $_SESSION['uni'] . "', '" . date("Y-m-d") . "', 'Pendente')";
 			//echo("</br>qtd = $qtd  itens = $itens");
 			$result = dbgeral($sql);
-		}else{
-			$sql = "SELECT * FROM `itens_fin` WHERE item LIKE '" . $key . "'";
-			$res = dbgeral($sql);
-			while($row = $res->fetch_assoc()){
-				$itens = $row['id'];
-			}
-			}
+			//echo($sql);
+		}
 	}
 	
 		if(!empty($itens)){
@@ -56,22 +65,24 @@ require("db.php");
 			$sql = "";
 		}
 	}
-	if(isset($_GET) and $_GET['fin'] != 0){
+	if(isset($_GET['fin'])){
+	   if($_GET['fin'] != 0){
 		//print_r($_GET);
 		$query = "UPDATE `pedidos_fin` SET `quantidade` = " . $_GET['fin'] . "  WHERE `pedidos_fin`.`id` =" . $_GET['id'];
 		$result = dbgeral($query);
-		//echo("</br>$query");
+	   }
+		if(isset($_GET) and $_GET['fin'] == "rep"){
+			$query = "UPDATE `pedidos_fin` SET `status` = 'Reprovado' WHERE `pedidos_fin`.`id` =" . $_GET['id'];
+			//echo("</br>$query");
+			$result = dbgeral($query);
+		}
+		if(isset($_GET) and $_GET['aprov'] > 0){
+			$query = "UPDATE `pedidos_fin` SET `status` = 'Aprovado' WHERE `pedidos_fin`.`id` = " . $_GET['aprov'];
+			//echo $query;
+			$result = dbgeral($query);
+		}
 	}
-	if(isset($_GET) and $_GET['fin'] == "rep"){
-		$query = "UPDATE `pedidos_fin` SET `status` = 'Reprovado' WHERE `pedidos_fin`.`id` =" . $_GET['id'];
-		//echo("</br>$query");
-		$result = dbgeral($query);
-	}
-	if(isset($_GET) and $_GET['aprov'] > 0){
-		$query = "UPDATE `pedidos_fin` SET `status` = 'Aprovado' WHERE `pedidos_fin`.`id` = " . $_GET['aprov'];
-		//echo $query;
-		$result = dbgeral($query);
-	}
+	//print_r($result);
 	if(isset($result) && $result > 0){
 		echo "<script>
 				function funciona(){
@@ -83,7 +94,7 @@ require("db.php");
 					allowEnterKey: true,
 					type: 'success'}).then((result) => {
 						if(result.value){
-							location.replace('financeiro.php?fin=aprov');
+							location.replace('home.php');
 						}
 					})
 				};
@@ -111,8 +122,6 @@ require("db.php");
 				</script>";
 		exit();
 	}
-
-
 	?>
 </body>
 </html>

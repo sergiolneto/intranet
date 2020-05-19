@@ -72,9 +72,9 @@ td, th {
 tr:nth-child(even) {
   background-color: #dddddd;
 }
-		select {
-			color: white;
-		}
+select {
+	color: white;
+}
 	</style>
 </head>
 
@@ -133,6 +133,14 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 			case 'relapv':
 				echo("<h2>Relatório de Aprovações</h2>");
 				$relap = $_GET['fin'];
+				break;
+			case 'relag':
+				echo("<h2>Relatório Geral</h2>");
+				$relag = $_GET['fin'];
+				break;
+			case 'reeap':
+				echo("<h2>Aprovações Reembolso</h2>");
+				$reeap = $_GET['fin'];
 				break;
 		}
 		
@@ -214,32 +222,32 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 			<label for="Regua">Regua</label>
 		<select  name="4" for="ffoto">
 		<option value="" selected disabled hidden>Quantidade</option>
-			<option value="1">1 Pacote</option>
-			<option value="2">2 Pacote</option>
-			<option value="3">3 Pacote</option>
-			<option value="4">4 Pacote</option>
-			<option value="5">5 Pacote</option>
-			<option value="6">6 Pacote</option>
-			<option value="7">7 Pacote</option>
-			<option value="8">8 Pacote</option>
-			<option value="9">9 Pacote</option>
-			<option value="10">10 Pacote</option>
+			<option value="1">1 Unidade</option>
+			<option value="2">2 Unidades</option>
+			<option value="3">3 Unidades</option>
+			<option value="4">4 Unidades</option>
+			<option value="5">5 Unidades</option>
+			<option value="6">6 Unidades</option>
+			<option value="7">7 Unidades</option>
+			<option value="8">8 Unidades</option>
+			<option value="9">9 Unidades</option>
+			<option value="10">10 Unidades</option>
 		  </select>
 		<br>
 		<input type="checkbox" id="Extrator" name="Extrator">
 			<label for="Extrator">Extrator</label>
 		<select  name="5" for="ffoto">
 		<option value="" selected disabled hidden>Quantidade</option>
-			<option value="1">1 Pacote</option>
-			<option value="2">2 Pacote</option>
-			<option value="3">3 Pacote</option>
-			<option value="4">4 Pacote</option>
-			<option value="5">5 Pacote</option>
-			<option value="6">6 Pacote</option>
-			<option value="7">7 Pacote</option>
-			<option value="8">8 Pacote</option>
-			<option value="9">9 Pacote</option>
-			<option value="10">10 Pacote</option>
+			<option value="1">1 Unidade</option>
+			<option value="2">2 Unidades</option>
+			<option value="3">3 Unidades</option>
+			<option value="4">4 Unidades</option>
+			<option value="5">5 Unidades</option>
+			<option value="6">6 Unidades</option>
+			<option value="7">7 Unidades</option>
+			<option value="8">8 Unidades</option>
+			<option value="9">9 Unidades</option>
+			<option value="10">10 Unidades</option>
 		  </select>
 		<br>
 		<input type="checkbox" id="Durex" name="Durex Grande">
@@ -278,48 +286,48 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 			<label for="senha">Rolo de senha</label>
 		<select  name="8" for="ffoto">
 		<option value="" selected disabled hidden>Quantidade</option>
-			<option value="1">1 Pacote</option>
-			<option value="2">2 Pacote</option>
-			<option value="3">3 Pacote</option>
-			<option value="4">4 Pacote</option>
-			<option value="5">5 Pacote</option>
-			<option value="6">6 Pacote</option>
-			<option value="7">7 Pacote</option>
-			<option value="8">8 Pacote</option>
-			<option value="9">9 Pacote</option>
-			<option value="10">10 Pacote</option>
+			<option value="1">1 Unidade</option>
+			<option value="2">2 Unidades</option>
+			<option value="3">3 Unidades</option>
+			<option value="4">4 Unidades</option>
+			<option value="5">5 Unidades</option>
+			<option value="6">6 Unidades</option>
+			<option value="7">7 Unidades</option>
+			<option value="8">8 Unidades</option>
+			<option value="9">9 Unidades</option>
+			<option value="10">10 Unidades</option>
 		  </select>
 		<br>
 		<input type="checkbox" id="Tesoura" name="Tesoura">
 			<label for="Tesoura">Tesoura</label>
 		<select  name="9" for="ffoto">
 		<option value="" selected disabled hidden>Quantidade</option>
-			<option value="1">1 Pacote</option>
-			<option value="2">2 Pacote</option>
-			<option value="3">3 Pacote</option>
-			<option value="4">4 Pacote</option>
-			<option value="5">5 Pacote</option>
-			<option value="6">6 Pacote</option>
-			<option value="7">7 Pacote</option>
-			<option value="8">8 Pacote</option>
-			<option value="9">9 Pacote</option>
-			<option value="10">10 Pacote</option>
+			<option value="1">1 Unidade</option>
+			<option value="2">2 Unidades</option>
+			<option value="3">3 Unidades</option>
+			<option value="4">4 Unidades</option>
+			<option value="5">5 Unidades</option>
+			<option value="6">6 Unidades</option>
+			<option value="7">7 Unidades</option>
+			<option value="8">8 Unidades</option>
+			<option value="9">9 Unidades</option>
+			<option value="10">10 Unidades</option>
 		  </select>
 		<br>
 		<input type="checkbox" id="csenha" name="Controle Senha">
 			<label for="csenha">Controle Senha</label>
 		<select  name="10" for="ffoto">
 		<option value="" selected disabled hidden>Quantidade</option>
-			<option value="1">1 Pacote</option>
-			<option value="2">2 Pacote</option>
-			<option value="3">3 Pacote</option>
-			<option value="4">4 Pacote</option>
-			<option value="5">5 Pacote</option>
-			<option value="6">6 Pacote</option>
-			<option value="7">7 Pacote</option>
-			<option value="8">8 Pacote</option>
-			<option value="9">9 Pacote</option>
-			<option value="10">10 Pacote</option>
+			<option value="1">1 Unidade</option>
+			<option value="2">2 Unidades</option>
+			<option value="3">3 Unidades</option>
+			<option value="4">4 Unidades</option>
+			<option value="5">5 Unidades</option>
+			<option value="6">6 Unidades</option>
+			<option value="7">7 Unidades</option>
+			<option value="8">8 Unidades</option>
+			<option value="9">9 Unidades</option>
+			<option value="10">10 Unidades</option>
 		  </select>
 		<br>
 		</div>
@@ -376,16 +384,16 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 			<label for="Toner">Toner</label>
 		<select  name="14" for="ffoto">
 		<option value="" selected disabled hidden>Quantidade</option>
-			<option value="1">1 Pacote</option>
-			<option value="2">2 Pacote</option>
-			<option value="3">3 Pacote</option>
-			<option value="4">4 Pacote</option>
-			<option value="5">5 Pacote</option>
-			<option value="6">6 Pacote</option>
-			<option value="7">7 Pacote</option>
-			<option value="8">8 Pacote</option>
-			<option value="9">9 Pacote</option>
-			<option value="10">10 Pacote</option>
+			<option value="1">1 Unidade</option>
+			<option value="2">2 Unidades</option>
+			<option value="3">3 Unidades</option>
+			<option value="4">4 Unidades</option>
+			<option value="5">5 Unidades</option>
+			<option value="6">6 Unidades</option>
+			<option value="7">7 Unidades</option>
+			<option value="8">8 Unidades</option>
+			<option value="9">9 Unidades</option>
+			<option value="10">10 Unidades</option>
 		  </select>
 		<br>
 		<input type="checkbox" id="sulfite" name="Folha Sulfite">
@@ -440,16 +448,16 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 			<label for="grampeador"> Grampeador</label>
 		<select  name="18" for="ffoto">
 		<option value="" selected disabled hidden>Quantidade</option>
-			<option value="1">1 Pacote</option>
-			<option value="2">2 Pacote</option>
-			<option value="3">3 Pacote</option>
-			<option value="4">4 Pacote</option>
-			<option value="5">5 Pacote</option>
-			<option value="6">6 Pacote</option>
-			<option value="7">7 Pacote</option>
-			<option value="8">8 Pacote</option>
-			<option value="9">9 Pacote</option>
-			<option value="10">10 Pacote</option>
+			<option value="1">1 Unidade</option>
+			<option value="2">2 Unidades</option>
+			<option value="3">3 Unidades</option>
+			<option value="4">4 Unidades</option>
+			<option value="5">5 Unidades</option>
+			<option value="6">6 Unidades</option>
+			<option value="7">7 Unidades</option>
+			<option value="8">8 Unidades</option>
+			<option value="9">9 Unidades</option>
+			<option value="10">10 Unidades</option>
 		  </select>
 		<br>
 		<input type="checkbox" id="grampo" name="grampo">
@@ -1739,8 +1747,9 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 	if(isset($ree)){
 	?>
 <div class="column">
-<form id="ree" name="ree" action="fin_db.php">
-	<label for="idpac">ID Paciente: </label>
+<form id="ree" name="ree" action="fin_db.php" method="post">
+	<input type="hidden" name="ree" value="ree"/>
+	<label for="idpac">Ficha de atendimento: </label>
 	<input type="text" name="idpac"></br>
 	<label for="valor">Valor: </label>
 	<input type="text" name="valor"></br>
@@ -1760,6 +1769,7 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 	if(isset($aprov)){
 ?>
 </div></div>
+
 <table>
 			<tr>
 				<th>Numero Pedido</th>
@@ -1796,13 +1806,20 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 			echo("<tr>
 				<td>$idped</td>
 				<td>$unidade</td>
-    			<td>$datasol</td>
+    			<td>" . data($datasol) . "</td>
 				<td>$item</td>
 				<td>$qtditens</td>
 				<td>$status</td>
 				<td><input type='button' onClick='aprov(\"$idped\")' class='button' value='Aprovar'>
 					<button class='button' onClick='corri(\"$idped\")'>Corrigir</button></td>
-				</tr>" 
+					
+				<center>
+				<input type='button' onClick='voltar()' value='Voltar' class='button'>
+				</tr>
+				</table>
+				
+				
+				</center>" 
 			 	
 			);
 			
@@ -1855,9 +1872,58 @@ $query = "SELECT password FROM `login_intra`  WHERE `realName` = '" . $nome . "'
 				<td>$item</td>
 				<td>$qtditens</td>
 				<td>$status</td>
-				</tr>");
+				</tr>
+				<input type='button' onClick='voltar()' value='Voltar' class='button'>");
 			}
 		}
+		echo("</table>");
+	}
+	
+	if(isset($relag)){
+	?>
+		
+		</div></div>
+		<table>
+			<th>ID</th>
+			<th>Unidade</th>
+			<th>Item</th>
+			<th>Quantidade</th>
+			
+			
+			
+	<?php
+	$sql = "SELECT `pedidos_fin`.`id`, `unidades`.`Unidade`, `itens_fin`.`item`, `pedidos_fin`.`quantidade`  FROM `pedidos_fin`,`Unidades`, `itens_fin` WHERE `pedidos_fin`.`status` = 'Aprovado' AND `unidades`.`id` = `pedidos_fin`.`id_unidade`AND `itens_fin`.`id` = `pedidos_fin`.`id_item`";
+		$res = dbgeral($sql);
+		if(isset($res) and $res > '0'){
+			while($row = $res ->fetch_assoc()){
+				//print_r($row);
+				$id = $row['id'];
+				$uni = $row['Unidade'];
+				$items = $row['item'];
+				$qtd = $row['quantidade'];
+				echo"<tr>
+				<td>$id</td>
+				<td>$uni</td>
+				<td>$items</td>
+				<td>$qtd</td>
+				</tr>
+				</table>";
+			}
+		}
+	}
+	
+	if(isset($reeap)){
+		//echo "oi";
+		?>
+		</div></div>
+		<table>
+			<th>ID Paciente</th>
+			<th>Unidade</th>
+			<th>Motivo</th>
+			<th>Status</th>
+			<th>Ação</th>
+	<?php
+		
 	}
 	?>
 	</div></div>

@@ -106,13 +106,15 @@ function inativo(){
 					<li><a href="financeiro.php?fin=aprov">Aprovações</a></li>
 				</ul>
 			</li>
-			<li><a href="financeiro.php?fin=ree">Reembolsos</a>
+			<li><a href="#">Reembolsos</a>
 				<ul class="sub-menu">
-					<li><a href="#">Relatorios</a></li>
-					<li><a href="#">Aprovações</a></li>
+					<li><a href="financeiro.php?fin=ree">Solicitação</a></li>
+					<li><a href="financeiro.php?fin=reeap">Aprovações</a></li>
 				</ul>
 			</li>
-			<li><a href="#">Relatorio Geral</a></li>
+			 <?php if($perm <= 2){ ?>
+			<li><a href="financeiro.php?fin=relag">Relatorio Geral</a></li>
+			<?php } ?>
 			<li><a href="financeiro.php?fin=relapv">Relatorio Aprovados</a></li>
 		</ul>
 		
@@ -151,7 +153,7 @@ function inativo(){
 	<?php   } ?>
 		</ul>
 	</li>
-	 <?php if($perm == 1 or $perm == 2 or $perm == 0){ ?>
+	 <?php if($perm <= 2){ ?>
 	 <li><a href="diretoria.php">diretoria</a>
 	 	<ul class="sub-menu">
 			<li><a href="#">Aprovações</a></li>
