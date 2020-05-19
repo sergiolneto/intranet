@@ -41,9 +41,9 @@ if ($result > 0) {
 	}
 	problema();
 	</script>";
-	//echo "<script type='text/javascript'>alert('Login cadastrado com sucesso');";
-	//echo "javascript:window.location='home.php';</script>";
-	//header("Location: home.php");
+	echo "<script type='text/javascript'>alert('Login cadastrado com sucesso');";
+	echo "javascript:window.location='home.php';</script>";
+	header("Location: home.php");
 		exit();
 }else{
 	echo "<script>
@@ -59,9 +59,9 @@ if ($result > 0) {
 	}
 	problema();
 	</script>";
-	//echo "<script type='text/javascript'>alert('Solicitação não enviada');";
-	//echo "javascript:window.location='home.php';</script>";
-	//header("Location: home.php");
+	echo "<script type='text/javascript'>alert('Solicitação não enviada');";
+	echo "javascript:window.location='home.php';</script>";
+	header("Location: home.php");
 		exit();
 }
 ?>
