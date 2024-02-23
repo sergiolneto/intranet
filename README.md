@@ -1,2 +1,2 @@
-# INTRANET_ISO
-Intranet da ISO Radiologia
+# INTRANET
+Intranet para uma empresa pequena
