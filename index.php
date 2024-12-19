@@ -6,7 +6,7 @@ if(isset($_SESSION['tlog'])){
 	$logEr = $_SESSION['tlog'];
 }
 ?>
-<html lang="pt-br" xml:lang="pt-br">
+<html>
 <head>
 	<title>INTRANET ISO</title>
 	<style>
@@ -25,7 +25,7 @@ if(isset($_SESSION['tlog'])){
 <body>
 	<center>
 		<div>
-			<p><?php echo $logEr; ?></p>
+			<p><?php echo $logEr ?></p>
 			<form action="login_db.php" method="POST" id="entrada">
 				Login:
 				<input type="text" name="login" ></br>
@@ -33,7 +33,7 @@ if(isset($_SESSION['tlog'])){
 				<input type="password" name="passw">
 				<br></br>
 				<input type="submit" value="Entrar" class="button">
-			</form>
+			</form> 
 		</div>
 	</center>
 </body>
