@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+   # LocalStack para simular serviços AWS
+   localstack:
+     image: localstack/localstack
+     ports:
+       - "4566:4566"
+     environment:
+        - SERVICES=s3,dynamodb,rds # Adicione os serviços AWS que for usar
+        - DEBUG=1
+        - LOCALSTACK_AUTH_TOKEN=ls-muyEzujU-4985-1974-KUJO-CegEMula95f8
+     volumes:
+         - "./localstack-data:/var/lib/localstack"
+         # Banco de Dados (usando MariaDB/MySQL compatível com RDS)
+   db:
+    image: mariadb:10.5
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: intra_iso
+    ports:
+        - "3306:3306"
