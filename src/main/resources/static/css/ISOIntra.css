@@ -1,0 +1,350 @@
+/*#site{
+   Definimos a largura da página
+  width:1000px;
+  /* Definirmos a altura da página
+  height:700px;
+  /* Aqui definiremos a posição que a página ocupará na tela, nesse caso estamos definindo que fique centralizado na tela*/
+  /*top : posição de cima 
+  margin-top:0;
+  /* left: posição de esquerda
+  margin-left:auto;
+  /* bottom : posição de baixo 
+  margin-bottom:0;
+  /* right : posição de direita 
+  margin-right:auto;
+  /* Aqui definiremos a cor de fundo da página */
+  /*background-color:#666;
+}*/
+body {
+	background-image:url("img/ISO.png");
+	background-size: cover;
+	background-repeat: no-repeat;
+	display: flex;
+  	flex-direction: column;
+  	height: 100vh;
+	margin-top:0;
+	margin-left:auto;
+	margin-bottom:0;
+	margin-right:auto;
+	font-size: 100%;
+}
+body, 
+.menu,
+.sub-menu {
+    margin: 0;
+    padding: 0;
+}
+.clearfix:after{
+    content: '.';
+    display: block;
+    clear: both;
+    height: 0;
+    line-height: 0;
+    font-size: 0;
+    visibility: hidden;
+    overflow: hidden;
+}
+.menu,
+.sub-menu {
+    list-style: none;
+    background: #FDB918;
+}
+.sub-menu {
+    background: #FDB918;
+	color: aliceblue;
+}
+.menu a {
+    text-decoration: none;
+    display: block;
+    padding: 15px;
+    color: #000;
+	z-index: 1;
+    font-family: sans-serif;
+    /*font-size: 14px;*/
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.menu li {
+    position: relative;
+}
+.menu > li {
+    float: left;
+}
+.menu > li:hover {
+    background: #034F8B;
+	color: #FFFFFF;
+}
+.menu li:hover > .sub-menu {
+    display: block;
+	color: #FFFFFF;
+}
+.sub-menu {
+    display: none;
+    position: absolute;
+	z-index: 1;
+    min-width: 150px;
+}
+.sub-menu li:hover {
+    background: #034F8B;
+	color: #FFFFFF;
+	
+}
+.sub-menu .sub-menu {
+    top: 0;
+    left: 100%;
+}
+footer {
+   position: fixed;
+   left: 0;
+   bottom: 0;
+   width: 100%;
+   background-color: #FDB918;
+   color: black;
+   text-align: right;
+}
+ a {
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    color: black;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.sidenav {
+  height: 50%;
+  width: 250px;
+  position: fixed;
+  z-index: 0;
+  top: 50px;
+  left: 0;
+  background-color: #fff;
+  overflow-x: hidden;
+  padding-top: 13px;
+  border-style: none solid none none;
+}
+
+.sidenav a {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 25px;
+  background: #FDB918;
+  display: block;
+}
+
+.sidenav a:hover {
+	background: #555;
+	color: white;
+}
+
+.main {
+  margin-left: 160px;
+  font-size: 36px; 
+  padding: 0px 10px;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+.conteudo-centro{
+  grid-column: content-start / content-end;
+  grid-row: row2-start / row3-start;
+}
+div.conteudo-left{
+  grid-column: sidebar-start / sidebar-end;
+  grid-row: row2-start / row4-start;
+   float: left;
+  }
+div.conteudo-right{
+  /*Novamente definimos a largura da div*/
+  width:500px;
+  /* altura da div */
+  height:400px;
+  float:right;
+  }
+#header{
+  /*Novamente definimos a largura da div*/
+  width:100%;
+  /* altura da div */
+  height:50px;
+  /* Cor de fundo da div */
+  background-color:#FDB918;
+  }
+textarea {
+  width: 75%;
+  height: 150px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  background-color: #f8f8f8;
+  font-size: 16px;
+  resize: none;
+}
+input:hover{
+	color: white;
+	background-color: black;
+	
+}
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #000000;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #BEBEBE;
+}
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  appearance: none;
+	color: white;
+  outline: 0;
+  box-shadow: none;
+  border: 0 !important;
+  background: #034F8B;
+  background-image: none;
+}
+/* Remove IE arrow */
+select:-ms-expand {
+  display: none;
+}
+/* Custom Select */
+.select {
+  position: relative;
+	color: white;
+  display: flex;
+  width: 20em;
+  height: 3em;
+  line-height: 3;
+  background: #034F8B;
+  overflow: hidden;
+  border-radius: .25em;
+}
+select {
+  flex: 1;
+  padding: 0 .5em;
+  color: #fff;
+  cursor: pointer;
+}
+/* Arrow */
+.select:after {
+  content: '\25BC';
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 1em;
+  background: #034F8B;
+  cursor: pointer;
+  pointer-events: none;
+  -webkit-transition: .25s all ease;
+  -o-transition: .25s all ease;
+  transition: .25s all ease;
+}
+/* Transition */
+.select:hover::after {
+  color: #FDB918;
+}
+#dialogoverlay{
+	display: none;
+	opacity: .8;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	background: #FFF;
+	width: 100%;
+	z-index: 10;
+}
+#dialogbox{
+	display: none;
+	position: fixed;
+	background: #000;
+	border-radius:7px; 
+	width:550px;
+	z-index: 10;
+}
+#dialogbox > div{ background:#FFF; margin:8px; }
+#dialogbox > div > #dialogboxhead{ background: #FF0; font-size:19px; padding:10px; color:#000; }
+#dialogbox > div > #dialogboxbody{ background:#00F; padding:20px; color:#FFF; }
+#dialogbox > div > #dialogboxfoot{ background: #FF0; padding:10px; text-align:right; }
+.button {
+  background-color: #034F8B;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+.button:hover{
+	background-color: #858585;
+}
+.col-md {
+  position: relative;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+.container {
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+@media (min-width: 768px) {
+  .container {
+    width: 750px;
+  }
+}
+@media (min-width: 992px) {
+  .container {
+    width: 970px;
+  }
+}
+@media (min-width: 1200px) {
+  .container {
+    width: 1170px;
+  }
+}
+.container:before,
+.container:after,
+.row:before,
+.row:after,
+.row {
+  margin-right: -15px;
+  margin-left: -15px;
+}
+.financeiro {
+    line-height: 22px;
+}
+.descricao-financeiro {
+    color: #626366;
+    font-size: 17px;
+}
+
+.aktivLight {
+    font-family: 'aktivLight' !important;
+}
+@font-face {
+		font-family: 'aktivLight';
+		src: url('../fonts/aktiv-light.ttf');
+}.aktivLight {
+	font-family: 'aktivLight' !important;
+}
+h2 {
+	text-transform: uppercase;
+}

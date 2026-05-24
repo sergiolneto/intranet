@@ -7,7 +7,7 @@ services:
      ports:
        - "4566:4566"
      environment:
-        - SERVICES=s3,dynamodb,rds # Adicione os serviços AWS que for usar
+        - SERVICES=s3,dynamodb,rds,sts # Adicione os serviços AWS que for usar
         - DEBUG=1
         - LOCALSTACK_AUTH_TOKEN=ls-muyEzujU-4985-1974-KUJO-CegEMula95f8
      volumes:

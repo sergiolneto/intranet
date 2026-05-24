@@ -26,4 +26,16 @@ public class ChamadoRepository {
     public void save(Chamado chamado) {
         chamadoTable.putItem(chamado);
     }
+
+    public java.util.List<Chamado> findAll() {
+        return chamadoTable.scan().items().stream().toList();
+    }
+
+    public Chamado findById(String id) {
+        return chamadoTable.getItem(r -> r.key(k -> k.partitionValue(id)));
+    }
+
+    public void update(Chamado chamado) {
+        chamadoTable.updateItem(chamado);
+    }
 }

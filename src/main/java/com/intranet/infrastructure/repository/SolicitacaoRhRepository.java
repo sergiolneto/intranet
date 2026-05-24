@@ -26,4 +26,16 @@ public class SolicitacaoRhRepository {
     public void save(SolicitacaoRh solicitacao) {
         rhTable.putItem(solicitacao);
     }
+
+    public java.util.List<SolicitacaoRh> findAll() {
+        return rhTable.scan().items().stream().toList();
+    }
+
+    public SolicitacaoRh findById(String id) {
+        return rhTable.getItem(r -> r.key(k -> k.partitionValue(id)));
+    }
+
+    public void update(SolicitacaoRh solicitacao) {
+        rhTable.updateItem(solicitacao);
+    }
 }

@@ -26,4 +26,8 @@ public class RhService {
         
         repository.save(solicitacao);
     }
+
+    public java.util.List<SolicitacaoRh> listarTodas() {
+        return repository.findAll();
+    }
 }

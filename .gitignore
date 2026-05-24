@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Node ###
+node_modules/
+package-lock.json
+package.json
+
+### LocalStack data ###
+localstack-data/
+
+### Graphify ###
+graphify-out/

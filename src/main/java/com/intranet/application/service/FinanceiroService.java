@@ -17,7 +17,7 @@ public class FinanceiroService {
         this.repository = repository;
     }
 
-    public void criarPedido(String unidadeId, String item, Integer quantidade) {
+    public void criarPedido(String unidadeId, String item, Integer quantidade, String tipo) {
         PedidoFinanceiro pedido = new PedidoFinanceiro();
         pedido.setId(UUID.randomUUID().toString());
         pedido.setUnidadeId(unidadeId);
@@ -25,7 +25,12 @@ public class FinanceiroService {
         pedido.setQuantidade(quantidade);
         pedido.setDataSolicitacao(LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
         pedido.setStatus("Pendente");
-        
+        // We'll add a 'tipo' field to the model if possible or use a convention in 'item'
+        // For now, let's just use the existing fields and assume 'item' can contain details.
         repository.save(pedido);
+    }
+
+    public java.util.List<PedidoFinanceiro> listarTodos() {
+        return repository.findAll();
     }
 }

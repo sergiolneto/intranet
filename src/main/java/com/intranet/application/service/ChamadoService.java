@@ -29,4 +29,26 @@ public class ChamadoService {
         
         repository.save(chamado);
     }
+
+    public java.util.List<Chamado> listarTodos() {
+        return repository.findAll();
+    }
+
+    public void assumirChamado(String id, String tecnico) {
+        Chamado chamado = repository.findById(id);
+        if (chamado != null) {
+            chamado.setTecnico(tecnico);
+            chamado.setStatus("Em andamento");
+            repository.update(chamado);
+        }
+    }
+
+    public void encerrarChamado(String id, String resolucao) {
+        Chamado chamado = repository.findById(id);
+        if (chamado != null) {
+            chamado.setStatus("Concluido");
+            chamado.setDescric(chamado.getDescric() + " | Resolução: " + resolucao);
+            repository.update(chamado);
+        }
+    }
 }

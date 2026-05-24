@@ -64,7 +64,9 @@ const CadastroUsuario = () => {
             <option value="0">Administrador</option>
             <option value="5">Técnico TI</option>
             <option value="4">RH</option>
+            <option value="3">Financeiro</option>
             <option value="2">Diretoria</option>
+            <option value="6">Vendedor</option>
             <option value="1">Padrão</option>
           </select>
 

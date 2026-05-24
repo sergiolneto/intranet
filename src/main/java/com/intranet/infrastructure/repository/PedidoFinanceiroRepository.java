@@ -26,4 +26,16 @@ public class PedidoFinanceiroRepository {
     public void save(PedidoFinanceiro pedido) {
         pedidoTable.putItem(pedido);
     }
+
+    public java.util.List<PedidoFinanceiro> findAll() {
+        return pedidoTable.scan().items().stream().toList();
+    }
+
+    public PedidoFinanceiro findById(String id) {
+        return pedidoTable.getItem(r -> r.key(k -> k.partitionValue(id)));
+    }
+
+    public void update(PedidoFinanceiro pedido) {
+        pedidoTable.updateItem(pedido);
+    }
 }

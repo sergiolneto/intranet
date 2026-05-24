@@ -27,6 +27,10 @@ public class UserRepository {
         userTable.putItem(user);
     }
 
+    public java.util.List<User> findAll() {
+        return userTable.scan().items().stream().toList();
+    }
+
     public User findByUserName(String userName) {
         return userTable.getItem(builder -> builder.key(k -> k.partitionValue(userName)));
     }
