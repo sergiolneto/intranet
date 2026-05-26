@@ -23,10 +23,8 @@ public class RhControllerTest {
     @Test
     public void deveCriarSolicitacaoComSucesso() throws Exception {
         mockMvc.perform(post("/api/rh/solicitacoes")
-                .param("idColaborador", "123")
-                .param("tipo", "Férias")
-                .param("dataInicio", "01/06/2026")
-                .param("dataFim", "30/06/2026"))
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .content("{\"idColaborador\":\"123\",\"tipo\":\"Férias\",\"dataInicio\":\"01/06/2026\",\"dataFim\":\"30/06/2026\"}"))
                 .andExpect(status().isOk());
     }
 }

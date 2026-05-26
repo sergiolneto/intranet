@@ -23,9 +23,8 @@ public class FinanceiroControllerTest {
     @Test
     public void deveCriarPedidoComSucesso() throws Exception {
         mockMvc.perform(post("/api/financeiro/pedidos")
-                .param("unidadeId", "1")
-                .param("item", "Papel Sulfite")
-                .param("quantidade", "5"))
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .content("{\"unidadeId\":\"1\",\"item\":\"Papel Sulfite\",\"quantidade\":\"5\"}"))
                 .andExpect(status().isOk());
     }
 }

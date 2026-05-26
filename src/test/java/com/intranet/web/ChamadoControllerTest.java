@@ -23,10 +23,8 @@ public class ChamadoControllerTest {
     @Test
     public void deveAbrirChamadoComSucesso() throws Exception {
         mockMvc.perform(post("/api/chamados")
-                .param("topico", "Monitor")
-                .param("assunto", "Piscando")
-                .param("descricao", "O monitor está piscando sem parar")
-                .param("cliente", "UserTest"))
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .content("{\"topico\":\"Monitor\",\"assunto\":\"Piscando\",\"descricao\":\"O monitor está piscando sem parar\",\"cliente\":\"UserTest\"}"))
                 .andExpect(status().isOk());
     }
 }
