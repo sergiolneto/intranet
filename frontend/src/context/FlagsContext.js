@@ -11,6 +11,8 @@ const DEFAULT_FLAGS = {
   diretoria: true,
   rh: true,
   vendas: true,
+  gamificacao: true,
+  estoque: true,
 };
 
 export const FlagsProvider = ({ children }) => {

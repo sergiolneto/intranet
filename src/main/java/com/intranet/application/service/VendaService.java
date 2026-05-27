@@ -11,9 +11,11 @@ import java.util.UUID;
 public class VendaService {
 
     private final VendaRepository repository;
+    private final PontoService pontoService;
 
-    public VendaService(VendaRepository repository) {
+    public VendaService(VendaRepository repository, PontoService pontoService) {
         this.repository = repository;
+        this.pontoService = pontoService;
     }
 
     public Venda criarVenda(String vendedor, String cliente, String produto,
@@ -29,6 +31,14 @@ public class VendaService {
         venda.setStatus("Realizada");
 
         repository.save(venda);
+
+        // Award points: 1 point for every 10 currency units
+        int totalValor = (int) (valor * quantidade);
+        int pontos = totalValor / 10;
+        if (pontos > 0) {
+            pontoService.adicionarPontos(vendedor, pontos);
+        }
+
         return venda;
     }
 

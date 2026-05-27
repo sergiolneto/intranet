@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
+import { useFlags } from '../context/FlagsContext';
 import useInactivityTimeout from '../hooks/useInactivityTimeout';
 
 const CalendarWidget = () => {
@@ -50,13 +51,17 @@ const CalendarWidget = () => {
 
 const Home = () => {
   const { user, logout } = useAuth();
+  const { flags } = useFlags();
   const [greeting, setGreeting] = useState('');
+  const [userPontos, setUserPontos] = useState(0);
+  const [lastPonto, setLastPonto] = useState(null);
   const [stats, setStats] = useState({
     serviceDeskActive: 0,
     rhPending: 0,
     financeiroPending: 0,
     vendasCount: 0,
     vendasTotalValor: 0.0,
+    estoqueTotal: 0,
   });
   const [loadingStats, setLoadingStats] = useState(true);
 
@@ -102,7 +107,56 @@ const Home = () => {
         console.error("Error fetching stats:", err);
         setLoadingStats(false);
       });
-  }, []);
+
+    // Fetch Points if enabled
+    if (flags.gamificacao && user) {
+      fetch(`http://localhost:8080/api/pontos/me/${user.userName}`)
+        .then(res => res.json())
+        .then(data => setUserPontos(data.totalPontos))
+        .catch(err => console.error("Error fetching points:", err));
+    }
+
+    // Fetch Last Attendance status
+    if (user) {
+        fetch(`http://localhost:8080/api/ponto/meus-registros/${user.userName}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.length > 0) {
+                    const sorted = data.sort((a, b) => b.dataHora.localeCompare(a.dataHora));
+                    setLastPonto(sorted[0]);
+                }
+            })
+            .catch(err => console.error("Error fetching last ponto:", err));
+    }
+  }, [user, flags.gamificacao]);
+
+  const handleQuickPonto = async () => {
+    const nextTipo = lastPonto?.tipo === 'ENTRADA' ? 'SAIDA' : 'ENTRADA';
+    try {
+        const response = await fetch('http://localhost:8080/api/ponto/registrar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                userName: user.userName,
+                realName: user.realName,
+                tipo: nextTipo
+            })
+        });
+        if (response.ok) {
+            const data = await response.json();
+            setLastPonto(data);
+            Swal.fire({
+                title: 'Sucesso!',
+                text: `Ponto de ${nextTipo} registrado!`,
+                icon: 'success',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        }
+    } catch (e) {
+        Swal.fire('Erro', 'Falha ao registrar ponto rápido', 'error');
+    }
+  };
 
   const getDayDetails = () => {
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -212,6 +266,7 @@ const Home = () => {
             <h3 className="role-widget-title">💻 Minha Área de Trabalho</h3>
             <p className="announcement-desc">Consulte o andamento de seus chamados abertos no Service Desk ou abra novas solicitações.</p>
             <div className="role-shortcut-grid">
+              <Link to="/rh/ponto" className="shortcut-btn" style={{ background: '#ecfdf5', borderColor: '#10b981' }}>📍 Bater Ponto</Link>
               <Link to="/chamados/abrir" className="shortcut-btn">🛠️ Abrir Novo Chamado</Link>
               <Link to="/chamados/status" className="shortcut-btn">📋 Status dos Chamados</Link>
             </div>
@@ -229,11 +284,50 @@ const Home = () => {
         <div>
           {/* Greeting Banner */}
           <div className="greeting-banner">
-            <h1>{greeting}, {user?.realName || 'Colaborador'}!</h1>
-            <p>Hoje é {getDayDetails()}</p>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                    <h1>{greeting}, {user?.realName || 'Colaborador'}!</h1>
+                    <p>Hoje é {getDayDetails()}</p>
+                </div>
+                {flags.gamificacao && (
+                    <div style={{ background: 'var(--accent-color)', color: 'var(--primary-color)', padding: '10px 20px', borderRadius: '50px', fontWeight: '800', boxShadow: '0 4px 6px rgba(0,0,0,0.2)' }}>
+                        🏆 {userPontos} Pontos
+                    </div>
+                )}
+            </div>
           </div>
 
           {/* Área Específica do Usuário */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
+              <div className="premium-card" style={{ marginBottom: 0 }}>
+                  <h3 className="role-widget-title" style={{ fontSize: '1rem' }}>📍 Meu Ponto</h3>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div>
+                          <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>Status Atual:</p>
+                          <strong style={{ color: lastPonto?.tipo === 'ENTRADA' ? 'var(--success)' : 'var(--danger)' }}>
+                              {lastPonto?.tipo === 'ENTRADA' ? 'DENTRO' : 'FORA'}
+                          </strong>
+                      </div>
+                      <button className="button" style={{ padding: '10px 20px', fontSize: '0.9rem' }} onClick={handleQuickPonto}>
+                          {lastPonto?.tipo === 'ENTRADA' ? 'Registrar Saída' : 'Registrar Entrada'}
+                      </button>
+                  </div>
+              </div>
+
+              {flags.estoque && (
+                  <div className="premium-card" style={{ marginBottom: 0, borderLeft: '4px solid var(--info)' }}>
+                      <h3 className="role-widget-title" style={{ fontSize: '1rem' }}>📦 Estoque</h3>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <div>
+                              <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>Itens Cadastrados:</p>
+                              <strong style={{ fontSize: '1.2rem' }}>{stats.estoqueTotal}</strong>
+                          </div>
+                          <Link to="/rh/relatorios/estoque" className="shortcut-btn" style={{ padding: '8px 15px', marginTop: 0 }}>Ver Relatório</Link>
+                      </div>
+                  </div>
+              )}
+          </div>
+
           {renderRoleWidget()}
 
           {/* Notícias / Avisos Coletivos */}
@@ -318,6 +412,16 @@ const Home = () => {
                 </div>
                 <span className="metric-value">{loadingStats ? '...' : stats.vendasCount}</span>
               </Link>
+
+              {flags.gamificacao && (
+                <Link to="/admin/ranking" className="metric-widget" style={{ borderLeft: '4px solid var(--accent-color)' }}>
+                  <div className="metric-info">
+                    <span className="metric-label">Ranking</span>
+                    <span className="metric-desc">Ver classificação global</span>
+                  </div>
+                  <span className="metric-value">🏆</span>
+                </Link>
+              )}
             </div>
           </div>
         </div>

@@ -12,9 +12,11 @@ import java.util.UUID;
 public class ChamadoService {
 
     private final ChamadoRepository repository;
+    private final PontoService pontoService;
 
-    public ChamadoService(ChamadoRepository repository) {
+    public ChamadoService(ChamadoRepository repository, PontoService pontoService) {
         this.repository = repository;
+        this.pontoService = pontoService;
     }
 
     public void abrirChamado(String topico, String assunto, String descricao, String cliente) {
@@ -49,6 +51,11 @@ public class ChamadoService {
             chamado.setStatus("Concluido");
             chamado.setDescric(chamado.getDescric() + " | Resolução: " + resolucao);
             repository.update(chamado);
+
+            // Award points to the technician
+            if (chamado.getTecnico() != null) {
+                pontoService.adicionarPontos(chamado.getTecnico(), 50);
+            }
         }
     }
 }

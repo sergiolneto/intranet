@@ -12,6 +12,7 @@ const Navbar = ({ onInativo }) => {
     <div className="menu-container">
       <ul className="menu clearfix">
         <li><Link to="/home">Home</Link></li>
+        {flags.gamificacao && <li><Link to="/admin/ranking" style={{ color: 'gold' }}>🏆 Ranking</Link></li>}
 
         {/* ===== FINANÇAS ===== */}
         {flags.financeiro && (
@@ -111,6 +112,7 @@ const Navbar = ({ onInativo }) => {
               <a href="#">Talentos Humanos</a>
             )}
             <ul className="sub-menu">
+              <li><Link to="/rh/ponto" style={{ color: 'green' }}>📍 Bater Ponto</Link></li>
               <li>
                 <Link to="/rh/solicitacao?tipo=fer">Solicitação de férias</Link>
                 <ul className="sub-menu">
@@ -161,6 +163,17 @@ const Navbar = ({ onInativo }) => {
             </ul>
           </li>
         )}
+
+        {/* ===== RELATÓRIOS ===== */}
+        <li>
+          <a href="#">Gerencial</a>
+          <ul className="sub-menu">
+            {(perm <= 2 || perm === 4) && <li><Link to="/rh/relatorios/ponto">Relatório de Ponto</Link></li>}
+            {flags.estoque && <li><Link to="/rh/relatorios/estoque">Relatório de Estoque</Link></li>}
+            {(perm <= 2) && <li><Link to="/vendas/relatorio-geral">Relatório de Vendas</Link></li>}
+            {perm <= 2 && <li><Link to="/diretoria/relatorio">Consolidado Geral</Link></li>}
+          </ul>
+        </li>
 
         {/* ===== APROVAÇÕES ===== */}
         <li>

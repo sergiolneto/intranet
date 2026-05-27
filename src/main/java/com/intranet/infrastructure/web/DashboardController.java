@@ -4,6 +4,7 @@ import com.intranet.application.service.ChamadoService;
 import com.intranet.application.service.FinanceiroService;
 import com.intranet.application.service.RhService;
 import com.intranet.application.service.VendaService;
+import com.intranet.application.service.EstoqueService;
 import com.intranet.domain.model.Venda;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,15 +21,18 @@ public class DashboardController {
     private final FinanceiroService financeiroService;
     private final RhService rhService;
     private final VendaService vendaService;
+    private final EstoqueService estoqueService;
 
     public DashboardController(ChamadoService chamadoService,
                                FinanceiroService financeiroService,
                                RhService rhService,
-                               VendaService vendaService) {
+                               VendaService vendaService,
+                               EstoqueService estoqueService) {
         this.chamadoService = chamadoService;
         this.financeiroService = financeiroService;
         this.rhService = rhService;
         this.vendaService = vendaService;
+        this.estoqueService = estoqueService;
     }
 
     @GetMapping("/stats")
@@ -51,12 +55,15 @@ public class DashboardController {
                 .mapToDouble(Venda::getValor)
                 .sum();
 
+        long estoqueCount = estoqueService.listarTodos().size();
+
         Map<String, Object> stats = new HashMap<>();
         stats.put("serviceDeskActive", serviceDeskCount);
         stats.put("rhPending", rhCount);
         stats.put("financeiroPending", financeiroCount);
         stats.put("vendasCount", vendasCount);
         stats.put("vendasTotalValor", vendasTotalValor);
+        stats.put("estoqueTotal", estoqueCount);
 
         return stats;
     }

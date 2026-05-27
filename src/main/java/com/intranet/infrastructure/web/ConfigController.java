@@ -31,6 +31,12 @@ public class ConfigController {
     @Value("${features.modulo.vendas:true}")
     private boolean moduloVendas;
 
+    @Value("${features.modulo.gamificacao:true}")
+    private boolean moduloGamificacao;
+
+    @Value("${features.modulo.estoque:true}")
+    private boolean moduloEstoque;
+
     @GetMapping("/flags")
     public Map<String, Boolean> getFeatureFlags() {
         Map<String, Boolean> flags = new HashMap<>();
@@ -41,6 +47,8 @@ public class ConfigController {
         flags.put("diretoria", moduloDiretoria);
         flags.put("rh", moduloRH);
         flags.put("vendas", moduloVendas);
+        flags.put("gamificacao", moduloGamificacao);
+        flags.put("estoque", moduloEstoque);
         return flags;
     }
 }
